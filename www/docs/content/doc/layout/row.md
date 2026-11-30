@@ -95,17 +95,17 @@ Each child keeps its own width, so a child too long for the space left moves to 
   <column width="150pt" background="#fdf1e3" padding="s" gap="xs">
     <text font="Helvetica-Bold">Contents</text>
     <text>Overview</text>
-    <text>Pricing</text>
   </column>
   <column width="fill" background="#f5f7fa" padding="s" gap="xs">
     <text font="Helvetica-Bold">Overview</text>
-    <text>The sidebar reaches down as far as this column, however long its text grows. Without stretch, it would end where its own words end.</text>
+    <text>Without stretch, the sidebar would end under its last entry, well above the foot of this column.</text>
+    <text>With it, the sidebar reaches down as far as this column, however long its text grows, and the two boxes share one bottom edge.</text>
   </column>
 </row>
 ```
 
 - The tallest child sets the height of the line, so stretching never makes a line taller. A row that wraps stretches each line to its own tallest child.
-- A child with a `height` keeps it, at the top of the line. An image and a barcode keep their size: they are never stretched.
+- A child with a `height` keeps it, at the top of the line. An image, a barcode, a shape, a chart and a form field keep their size: they are never stretched.
 - A vertical `divider` runs the height of the line.
 - A `column` places its content in the height it gets with its own `justify`: `justify="end"` puts it at the foot of the line.
 - For columns of one width, a [`grid`](?p=doc/layout/grid) gives its cells the height of their row too.
@@ -116,7 +116,7 @@ When a page ends inside a line of a row, the line is cut there. Each child stops
 
 - The cut never goes through an image, a frame, a box with a `height`, or a child with `paginate="no"`. It moves up to the top of that child, and the space under it stays blank.
 - A text keeps its [widows and orphans](?p=doc/layout/text#widows-and-orphans). A marker is not left alone at the bottom of a page: when its text can't keep two lines there, the row moves to the next page whole.
-- `align` places each page's part of the line on its own, and `stretch` stretches it to the tallest part on its page.
+- `align` places each page's part of the line on its own, and with `stretch` each child's part is as tall as the tallest part on its page.
 - The row's `padding`, `background` and `border` are on its part on each page.
 - When the page has no such cut, the row moves to the next page whole. On a page of its own, a child taller than the page is cut at the bottom of the page, and the texts beside it go on to the next.
 

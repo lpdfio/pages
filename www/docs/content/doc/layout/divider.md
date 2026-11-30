@@ -30,8 +30,10 @@ A horizontal or vertical rule.
 
 ## Vertical divider inside a row
 
+A vertical divider runs the height of the row's line when the row stretches its children to it, with `align="stretch"`.
+
 ```xml
-<row align="center" gap="16pt">
+<row align="stretch" gap="16pt">
   <text>Left</text>
   <divider direction="vertical"/>
   <text width="fill">Right</text>

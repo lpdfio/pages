@@ -1,12 +1,12 @@
 # Row
 
-Places children side by side, each at its own width, and continues on the next line when they run out of width, like words in a paragraph. A child with `width="fill"` takes the width its line leaves, and `justify="between"` pushes a line's children apart. A row splits across pages between its lines, and through a line: see [Rows across pages](#rows-across-pages).
+Places children side by side, each at its own width, and continues on the next line when they run out of width, like words in a paragraph. A child with `width="fill"` takes the width its line leaves, `justify="between"` pushes a line's children apart, and `align="stretch"` makes them as tall as the tallest of their line. A row splits across pages between its lines, and through a line: see [Rows across pages](#rows-across-pages).
 
 ## Attributes
 
 | Attribute    | Type    | Default | Description |
 |--------------|---------|---------|-------------|
-| `align`      | string  | `start` | Vertical alignment of the children on each line: `start` `center` `end`. `stretch` acts as `start` |
+| `align`      | string  | `start` | Vertical alignment of the children on each line: `start` `center` `end`, or `stretch`: each child as tall as the tallest of its line. See [Children as tall as their line](#children-as-tall-as-their-line) |
 | `justify`    | string  | `start` | Where each line's children sit: `start` `center` `end`, or `between`: the first at the left edge, the last at the right, and the others evenly between |
 | `gap`        | token/length | —      | Gap between items (horizontal and vertical) |
 | `width`      | token/length/`fill` | — | Constrain width. `fill` takes the full width, or what the other children leave when the row is inside another row |
@@ -86,13 +86,37 @@ Two fill children take half the width each. For two or more equal columns a [`gr
 
 Each child keeps its own width, so a child too long for the space left moves to the next line. When a child can be long, such as a paragraph or text from data, give it `width="fill"` and `align="right"` instead: it stays on the line and wraps within the space.
 
+## Children as tall as their line
+
+`align="stretch"` makes each child of a line as tall as the tallest child of that line, so boxes side by side share one bottom edge however long their texts are. A sidebar beside the content:
+
+```xml
+<row align="stretch" gap="m">
+  <column width="150pt" background="#fdf1e3" padding="s" gap="xs">
+    <text font="Helvetica-Bold">Contents</text>
+    <text>Overview</text>
+  </column>
+  <column width="fill" background="#f5f7fa" padding="s" gap="xs">
+    <text font="Helvetica-Bold">Overview</text>
+    <text>Without stretch, the sidebar would end under its last entry, well above the foot of this column.</text>
+    <text>With it, the sidebar reaches down as far as this column, however long its text grows, and the two boxes share one bottom edge.</text>
+  </column>
+</row>
+```
+
+- The tallest child sets the height of the line, so stretching never makes a line taller. A row that wraps stretches each line to its own tallest child.
+- A child with a `height` keeps it, at the top of the line. An image, a barcode, a shape, a chart and a form field keep their size: they are never stretched. The box an image draws around its picture with a `padding`, a `background` or a `border` grows to the line as any box does, and the picture stays at its top.
+- A vertical `divider` runs the height of the line.
+- A `column` places its content in the height it gets with its own `justify`: `justify="end"` puts it at the foot of the line.
+- For columns of one width, a [`grid`](?p=doc/layout/grid) gives its cells the height of their row too.
+
 ## Rows across pages
 
 When a page ends inside a line of a row, the line is cut there. Each child stops at its last line above the cut and goes on at the top of the row's part on the next page, at the width it had. A long bullet breaks in the middle of its text, with the marker on the first page and the text in the same place on the next.
 
 - The cut never goes through an image, a frame, a box with a `height`, or a child with `paginate="no"`. It moves up to the top of that child, and the space under it stays blank.
 - A text keeps its [widows and orphans](?p=doc/layout/text#widows-and-orphans). A marker is not left alone at the bottom of a page: when its text can't keep two lines there, the row moves to the next page whole.
-- `align` places each page's part of the line on its own.
+- `align` places each page's part of the line on its own, and with `stretch` each child's part is as tall as the tallest part on its page.
 - The row's `padding`, `background` and `border` are on its part on each page.
 - When the page has no such cut, the row moves to the next page whole. On a page of its own, a child taller than the page is cut at the bottom of the page, and the texts beside it go on to the next.
 

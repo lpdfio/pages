@@ -307,7 +307,7 @@ Children side by side, continuing on the next line when they run out of width. A
 
 | Attribute  | Type    | Default | Description |
 |------------|---------|---------|-------------|
-| `align`    | string  | `start` | Vertical alignment on each line: `start` `center` `end`. `stretch` acts as `start` |
+| `align`    | string  | `start` | Vertical alignment on each line: `start` `center` `end` `stretch`. `stretch` makes each child as tall as the tallest of its line |
 | `justify`  | string  | `start` | Distribution along each line: `start` `center` `end` `between`. `between` puts the first child at the left edge, the last at the right, and the others evenly between |
 
 ### `grid`

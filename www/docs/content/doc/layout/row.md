@@ -105,7 +105,7 @@ Each child keeps its own width, so a child too long for the space left moves to 
 ```
 
 - The tallest child sets the height of the line, so stretching never makes a line taller. A row that wraps stretches each line to its own tallest child.
-- A child with a `height` keeps it, at the top of the line. An image, a barcode, a shape, a chart and a form field keep their size: they are never stretched.
+- A child with a `height` keeps it, at the top of the line. An image, a barcode, a shape, a chart and a form field keep their size: they are never stretched. The box an image draws around its picture with a `padding`, a `background` or a `border` grows to the line as any box does, and the picture stays at its top.
 - A vertical `divider` runs the height of the line.
 - A `column` places its content in the height it gets with its own `justify`: `justify="end"` puts it at the foot of the line.
 - For columns of one width, a [`grid`](?p=doc/layout/grid) gives its cells the height of their row too.

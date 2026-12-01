@@ -7,18 +7,18 @@ Data binding lets you separate document structure from content. Pass a data obje
 | Attribute     | Where valid | Effect |
 |---------------|-------------|--------|
 | `data-value`  | `text`, `code`, `barcode` and a chart's `value` in the layout, including inside a `region`; the `markdown-content` of a [markdown](?p=doc/markdown#where-the-markdown-comes-from); `text-at` and `barcode-at` in a layer | Replaces the text content, or the data a barcode encodes, with the value at the given dot-path |
-| `data-source` | Any layout element | Dot-path to an array — repeats this element once per item; inside the loop, paths are relative to the current item |
-| `data-if`     | Any layout element; a `layer`, `text-at`, `img-at` and `barcode-at` | Renders the element only when the value at the path is truthy |
-| `data-if-not` | Any layout element; a `layer`, `text-at`, `img-at` and `barcode-at` | Renders the element only when the value at the path is falsy |
+| `data-source` | Every layout element but `region` and `bookmark` | Dot-path to an array — repeats this element once per item; inside the loop, paths are relative to the current item |
+| `data-if`     | Every layout element but `region` and `bookmark`; a `layer`, `text-at`, `img-at` and `barcode-at` | Renders the element only when the value at the path is truthy |
+| `data-if-not` | Every layout element but `region` and `bookmark`; a `layer`, `text-at`, `img-at` and `barcode-at` | Renders the element only when the value at the path is falsy |
 | `data-href`, `data-name`, `data-color`, `data-background`, `data-fill`, `data-label`, `data-hole-text` | The elements [Attributes from data](#attributes-from-data) lists for each | Sets that attribute from the value at the path |
 
-Data binding applies to the layout, to regions and to [layers](?p=doc/layer#data-in-a-layer). An element takes the data attributes these two tables give it, and no other. A name that starts with `data-` and that the element doesn't take is an error that names it and lists the data attributes the element takes, so a misspelt one stops the render instead of being left out:
+Data binding applies to the layout, to regions and to [layers](?p=doc/layer#data-in-a-layer). A name that starts with `data-` and that the element doesn't take is an error that names it and lists the data attributes the element takes, so a misspelt one stops the render instead of being left out:
 
 ```text
 <text> at line 12, col 9: unknown attribute 'data-vlaue' — expected data-color, data-value, data-source, data-if, data-if-not
 ```
 
-The same goes for `data-value` on an element that shows no value of its own, such as a `column` or an `img`: put it on the `text` inside, and give a `link` its target and an `img` its image with `data-href` and `data-name`. The shapes of a layer take no data attributes, and neither does a `span`.
+The same goes for `data-value` on a `column` or an `img`, which show no value of their own: put it on the `text` inside, and give a `link` its target and an `img` its image with `data-href` and `data-name`. The shapes of a layer take no data attributes, and neither do a `span`, an `fn` and a `code-span` inside a text.
 
 A layer reads single values, so `data-source` is not allowed on its elements: every copy would sit in the same place, and a list from data belongs in the layout. An array item can be read by its index, such as `signers[0].name`. A layer drawn on several pages shows the same values on each. Text that comes from data, and so can be any length, belongs in the layout: in a layer, a longer text loses its end without a warning.
 
@@ -164,7 +164,7 @@ Repeats the element once per item. Inside the loop, paths are relative to the cu
 </column>
 ```
 
-Works on any layout element — `column`, `tr`, `frame`, etc. If the path is missing or is not an array, the element is left out.
+Works on every layout element but `region` and `bookmark` — `column`, `tr`, `frame`, etc. If the path is missing or is not an array, the element is left out.
 
 Each item is a copy of the element, held until the PDF is written. For tens of thousands of items, such as the rows of a ledger or the lines of a log, `bulk` on the table, list, grid or column lays them out a page at a time: see [Bulk Records](?p=data/bulk).
 

@@ -53,4 +53,4 @@ A link to an id that no bookmark has is left out of the PDF: its content is draw
 </link>
 ```
 
-`data-value` does not change `href`.
+A `link` takes no `data-value`: bind the `text` inside it, as above.

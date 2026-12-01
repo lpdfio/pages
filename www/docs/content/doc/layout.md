@@ -98,6 +98,7 @@ The margin belongs to the layout because only the flow uses it. The document and
 - On an element repeated with `data-source`, the break applies to each copy, so `break-before` puts every item on a page of its own.
 - `keep-next` holds only when the two elements fit on one page together. When they don't, both stay where they would be without it. With `debug="true"` on the element, a red note in the PDF says the rule was ignored.
 - An element with `no` that is taller than a page starts on a new page and is cut at the bottom of it, above the footer. With `debug="true"` on the element, a red note at the top of the next page says so. Use `no` on elements shorter than a page.
+- An `img` takes no `debug`, so it gets neither note.
 - On a `td`, `paginate` has no effect: a table row never splits.
 
 ## Text color in a box

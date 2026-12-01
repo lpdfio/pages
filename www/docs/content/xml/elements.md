@@ -597,7 +597,7 @@ PDF form field.
 |---------------|---------|---------|-------------|
 | `type`       | string  | —       | **Required.** `text` `checkbox` `dropdown` `radio` `button` |
 | `name`       | string  | —       | **Required.** Field name in the PDF form. A radio button's form field is its `group`, so its `name` names it in errors only |
-| `value`      | string  | —       | Default value. A text field and a dropdown draw it in the field: see [Value](?p=doc/layout/field#value). **Required** on a radio button: what the form sends when it is chosen |
+| `value`      | string  | —       | A text field's or a dropdown's default value, drawn in the field: see [Value](?p=doc/layout/field#value). **Required** on a radio button: what the form sends when it is chosen. On a checkbox: what the form sends when it is checked, `Yes` without one. `Off` is an error on both: a PDF keeps it for the unchecked state |
 | `label`      | string  | —       | A push button's caption. An error on the other kinds, which draw no label: write a `text` beside them |
 | `options`    | string  | —       | Comma-separated options (dropdown) |
 | `group`      | string  | —       | **Required** on a radio button: the name the buttons of one choice share. See [Radio group](?p=doc/layout/field#radio-group) |
@@ -605,7 +605,7 @@ PDF form field.
 | `required`   | boolean | false   | Mark field as required |
 | `readonly`   | boolean | false   | Prevent editing |
 | `max-len`    | integer | —       | Maximum text length |
-| `action-url` | URL     | —       | Submit URL (button) |
+| `action-url` | URL     | —       | A push button's target: pressing it posts the form's fields to the URL as a web form. See [Submit](?p=doc/layout/field#submit) |
 | `width`      | token/length| —       | Field width |
 | `height`     | token/length | —      | Field height: a length, or a name from the `height` row of `tokens` |
 | `background` | color   | —       | Background color; a push button's is blue without one. Not on a radio button |

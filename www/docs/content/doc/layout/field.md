@@ -8,7 +8,7 @@ Creates an interactive PDF form element. Fields are only active in PDF viewers t
 |--------------|---------|---------|-------------|
 | `type`       | string  | —       | **Required.** `text` `checkbox` `dropdown` `radio` `button` |
 | `name`       | string  | —       | **Required.** Field name in the PDF form. A radio button's form field is its `group`, so its `name` names it in errors only |
-| `value`      | string  | —       | Default value. A text field and a dropdown draw it in the field (see [Value](#value)). **Required** on a radio button: what the form sends when it is chosen |
+| `value`      | string  | —       | Default value. A text field and a dropdown draw it in the field (see [Value](#value)). **Required** on a radio button: what the form sends when it is chosen. On a checkbox: what the form sends when it is checked, `Yes` without one |
 | `label`      | string  | —       | A push button's caption. An error on the other kinds, which draw no label: write a `text` beside them |
 | `options`    | string  | —       | Comma-separated options for `dropdown` |
 | `group`      | string  | —       | **Required** on a radio button: the name the buttons of one choice share (see [Radio group](#radio-group)) |
@@ -40,7 +40,8 @@ The `value` of a text field and the selected value of a dropdown are drawn in th
 A push button with an `action-url` posts the form's fields to that URL when
 it is pressed, as a web form (`application/x-www-form-urlencoded`), the way
 an HTML form posts: each field under its `name`, a radio group under its
-`group`, and a checkbox that isn't checked left out.
+`group`, a checked checkbox with its `value` (`Yes` without one), and a
+checkbox that isn't checked left out.
 
 Acrobat reads the server's answer as FDF (`application/vnd.fdf`). An HTML
 page or an empty answer makes it show an error, though the fields have

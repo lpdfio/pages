@@ -11,7 +11,7 @@ Creates an interactive PDF form element. Fields are only active in PDF viewers t
 | `value`      | string  | —       | Default value. A text field and a dropdown draw it in the field (see [Value](#value)) |
 | `label`      | string  | —       | Visible label (for checkbox, radio, button) |
 | `options`    | string  | —       | Comma-separated options for `dropdown` |
-| `group`      | string  | —       | Radio group name |
+| `group`      | string  | —       | **Required** on a radio button: the name the buttons of one choice share (see [Radio group](#radio-group)) |
 | `checked`    | boolean | false   | Initial checked state (checkbox/radio) |
 | `required`   | boolean | false   | Mark field as required |
 | `readonly`   | boolean | false   | Prevent editing |
@@ -67,6 +67,13 @@ The `value` of a text field and the selected value of a dropdown are drawn in th
 ```
 
 ## Radio group
+
+The buttons of one choice share a `group`, and the group is the field the
+form holds, with the value of the button chosen. A radio button with no
+`group` is an error. `required` or `readonly` on any button of a group makes
+the whole group required or read-only, as `required` on one radio button of
+a group does in HTML. A radio button is drawn as a circle, so `background`
+and `border` on one are errors.
 
 ```xml
 <column gap="xs">

@@ -600,7 +600,7 @@ PDF form field.
 | `value`      | string  | —       | Default value. A text field and a dropdown draw it in the field: see [Value](?p=doc/layout/field#value) |
 | `label`      | string  | —       | Visible label (checkbox, radio, button) |
 | `options`    | string  | —       | Comma-separated options (dropdown) |
-| `group`      | string  | —       | Radio group name |
+| `group`      | string  | —       | **Required** on a radio button: the name the buttons of one choice share. See [Radio group](?p=doc/layout/field#radio-group) |
 | `checked`    | boolean | false   | Initial checked state (checkbox/radio) |
 | `required`   | boolean | false   | Mark field as required |
 | `readonly`   | boolean | false   | Prevent editing |

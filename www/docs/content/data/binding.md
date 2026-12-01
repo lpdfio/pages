@@ -7,9 +7,9 @@ Data binding lets you separate document structure from content. Pass a data obje
 | Attribute     | Where valid | Effect |
 |---------------|-------------|--------|
 | `data-value`  | `text`, `code`, `barcode` and a chart's `value` in the layout, including inside a `region`; the `markdown-content` of a [markdown](?p=doc/markdown#where-the-markdown-comes-from); `text-at` and `barcode-at` in a layer | Replaces the text content, or the data a barcode encodes, with the value at the given dot-path |
-| `data-source` | Every layout element but `region` and `bookmark` | Dot-path to an array — repeats this element once per item; inside the loop, paths are relative to the current item |
-| `data-if`     | Every layout element but `region` and `bookmark`; a `layer`, `text-at`, `img-at` and `barcode-at` | Renders the element only when the value at the path is truthy |
-| `data-if-not` | Every layout element but `region` and `bookmark`; a `layer`, `text-at`, `img-at` and `barcode-at` | Renders the element only when the value at the path is falsy |
+| `data-source` | Every layout element but `region`, `bookmark` and the parts of a text (`span`, `fn`, `code-span`) | Dot-path to an array — repeats this element once per item; inside the loop, paths are relative to the current item |
+| `data-if`     | Every layout element but `region`, `bookmark` and the parts of a text (`span`, `fn`, `code-span`); a `layer`, `text-at`, `img-at` and `barcode-at` | Renders the element only when the value at the path is truthy |
+| `data-if-not` | Every layout element but `region`, `bookmark` and the parts of a text (`span`, `fn`, `code-span`); a `layer`, `text-at`, `img-at` and `barcode-at` | Renders the element only when the value at the path is falsy |
 | `data-href`, `data-name`, `data-color`, `data-background`, `data-fill`, `data-label`, `data-hole-text` | The elements [Attributes from data](#attributes-from-data) lists for each | Sets that attribute from the value at the path |
 
 Data binding applies to the layout, to regions and to [layers](?p=doc/layer#data-in-a-layer). A name that starts with `data-` and that the element doesn't take is an error that names it and lists the data attributes the element takes, so a misspelt one stops the render instead of being left out:
@@ -164,7 +164,7 @@ Repeats the element once per item. Inside the loop, paths are relative to the cu
 </column>
 ```
 
-Works on every layout element but `region` and `bookmark` — `column`, `tr`, `frame`, etc. If the path is missing or is not an array, the element is left out.
+Works on every layout element but `region`, `bookmark` and the parts of a text — `column`, `tr`, `frame`, etc. If the path is missing or is not an array, the element is left out.
 
 Each item is a copy of the element, held until the PDF is written. For tens of thousands of items, such as the rows of a ledger or the lines of a log, `bulk` on the table, list, grid or column lays them out a page at a time: see [Bulk Records](?p=data/bulk).
 

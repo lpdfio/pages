@@ -19,6 +19,8 @@ Creates an interactive PDF form element. Fields are only active in PDF viewers t
 | `action-url` | URL     | —       | Submit URL (button) |
 | `width`      | token/length | —      | Field width |
 | `height`     | token/length | —      | Field height: a length, or a name from the `height` row of [tokens](?p=xml/schema#tokens) |
+| `background` | color   | —       | Background color; a push button's is blue without one. Not on a radio button |
+| `border`     | string  | —       | Border: `"1pt #cccccc"`, a width and a color. Not on a radio button |
 | `ocg` | string | — | `screen`: shown only on screen. `print` is an error: a field in print content could be filled nowhere. See [Print and screen content](?p=print-and-screen#links-and-form-fields) |
 
 ## Font

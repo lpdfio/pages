@@ -125,12 +125,16 @@ Colors have no alpha channel. Text that is only paler can use a lighter color, b
 
 | Form | Effect |
 |------|--------|
-| `translate(x, y)` | Move by `x` and `y` |
+| `translate(x)` or `translate(x, y)` | Move by `x` and `y`, `y` 0 when left out |
 | `scale(s)` or `scale(sx, sy)` | Scale by `s`, or by `sx` across and `sy` down |
-| `rotate(deg, cx, cy)` | Rotate by `deg` degrees around the point `cx`, `cy` |
+| `rotate(deg)` or `rotate(deg, cx, cy)` | Rotate by `deg` degrees around the point `cx`, `cy`, or around the top left corner of the page |
 | `matrix(a, b, c, d, e, f)` | A full transform matrix |
 
-The numbers are plain numbers in points, separated by commas or spaces. A number with a unit, such as `translate(10pt 20pt)`, is not read, and the transform does nothing.
+The numbers are plain, in points, separated by commas or spaces. A layer
+takes one of these forms, and anything else is an error that names the
+transform: a number with a unit, such as
+`translate(10pt 20pt)`, another form, such as `skewX(30)`, and two
+transforms, such as `translate(10 20) scale(2)`, which go in one `matrix`.
 
 To combine opacity and a transform, put both on one layer.
 

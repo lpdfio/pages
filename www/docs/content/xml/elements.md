@@ -643,7 +643,7 @@ Fixed content, in the order it is written among the section's layers and layout.
 |-------------|---------|---------|-------------|
 | `page`      | string  | `each`  | `each` `first` `last` `odd` `even`, or numbers and ranges such as `2-last`. `odd` and `even` follow the number printed on the page, and the rest count the section's own pages: see [Odd and even pages](?p=doc/layout#odd-and-even-pages) |
 | `opacity`   | 0–1     | 1       | Opacity of everything in the layer as one. `0` draws nothing |
-| `transform` | string  | —       | `translate(x, y)`, `scale(s)`, `rotate(deg, cx, cy)` or `matrix(a, b, c, d, e, f)`, with plain numbers |
+| `transform` | string  | —       | `translate(x)` or `translate(x, y)`, `scale(s)` or `scale(sx, sy)`, `rotate(deg)` or `rotate(deg, cx, cy)`, or `matrix(a, b, c, d, e, f)`, with plain numbers. Any other is an error: see [Transforms](?p=doc/layer#transforms) |
 | `clip`      | string  | —       | A rectangle, `x y w h`, in points from the top left corner of the page: what the layer draws outside it is cut off |
 | `font`      | string  | the document's `font`, or `Helvetica` | The font of the `text-at` in the layer that sets none of its own |
 | `font-size` | token/length| `m` (11pt) | The size of the `text-at` in the layer that sets none of its own |
@@ -714,7 +714,7 @@ Takes the same attributes as `circle`, with `rx` and `ry` in place of `r`. Its b
 
 | Attribute      | Type    | Default   | Description |
 |----------------|---------|-----------|-------------|
-| `d`            | string  | —         | **Required.** SVG path data |
+| `d`            | string  | —         | **Required.** SVG path data: `M`, `L`, `H`, `V`, `C`, `S`, `Q`, `T` and `Z`, absolute or relative, compact or spaced, with plain numbers. An arc is an error, and so is data that can't be read, such as a number with a unit. See [Path data](?p=doc/layer/path#path-data) |
 | `fill`         | color or `gradient:name` | — | Fill: a color, or a [gradient](?p=xml/schema#gradients) that spans the path's bounding box |
 | `stroke`       | color   | —         | Stroke color |
 | `fill-rule`    | string  | `nonzero` | `nonzero` `evenodd` |

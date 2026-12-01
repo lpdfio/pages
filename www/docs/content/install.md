@@ -483,11 +483,11 @@ lpdf.loadFont('inter', new Uint8Array(await font.arrayBuffer()))
 const pdf = await lpdf.render(xml)
 ```
 
-What `initLpdf` returns has `render`, `stamp`, `merge` and `checkLicenseKey`, as the engine has in Node.js, and `loadFont`, `loadImage`, `loadFile`, `loadProfile` and `loadMarkdownStyles`. Its third argument takes the engine's options, `timeout` and `maxMemoryMb`, as below. Renders, stamps and merges run one at a time on a Web Worker, so the page stays responsive. The worker starts from a `blob:` URL: a page with a Content-Security-Policy allows `blob:` in `worker-src`.
+What `initLpdf` returns has `render`, `stamp`, `merge` and `checkLicenseKey`, as the engine has in Node.js, and `loadFont`, `loadImage`, `loadFile`, `loadProfile` and `loadMarkdownStyles`. Its third argument takes the engine's options, `timeout` and `maxMemoryMb`, as below. Renders, stamps and merges run one at a time on a Web Worker, so the page stays responsive. The worker starts from a `blob:` URL: a page with a Content-Security-Policy allows `blob:` in `worker-src`, and `'wasm-unsafe-eval'` in its `script-src`, or its `default-src` where it sets no `script-src`, for the engine `initLpdf` compiles.
 
 Two things differ from Node.js:
 
-- A browser reads no `src`. A font, an image, a file, a press profile and a file of Markdown rules come from the `load` methods, called before the render, under the name or the `ref` the document gives them.
+- A browser reads no `src`. A font, an image, a file and a press profile come from the `load` methods, called before the render, under the name or the `ref` the document gives them, and a file of Markdown rules under the `src` that names it in `markdown-styles`.
 - It has none of the builders (`L`, `LChart`, `LMarkdown`), no `CanvasTransform`, no `LCrossIndustryInvoice` and no `toXml`. `render` takes the XML of a document, or a `PdfDocument` tree made elsewhere.
 
 ## Time limit
@@ -502,7 +502,7 @@ import { L } from '@lpdfio/lpdf'
 const engine = L.engine({ timeout: 60 })
 ```
 
-A render runs on a worker thread, one at a time, so it doesn't hold up the event loop. At its limit the render rejects with an `LpdfRenderError`, the worker is stopped, and the next render starts a new one. In the browser, `initLpdf(wasmUrl, licenseKey, { timeout: 60 })` takes the same option, and renders run on a Web Worker started from a `blob:` URL: a page with a Content-Security-Policy allows `blob:` in `worker-src`.
+A render runs on a worker thread, one at a time, so it doesn't hold up the event loop. At its limit the render rejects with an `LpdfRenderError`, the worker is stopped, and the next render starts a new one. In the browser, `initLpdf(wasmUrl, licenseKey, { timeout: 60 })` takes the same option, and renders run on a Web Worker started from a `blob:` URL: a page with a Content-Security-Policy allows `blob:` in `worker-src`, and `'wasm-unsafe-eval'` in its `script-src`, or its `default-src` where it sets no `script-src`, for the engine `initLpdf` compiles.
 :::
 
 ::: sdk python

@@ -7,11 +7,11 @@ Creates an interactive PDF form element. Fields are only active in PDF viewers t
 | Attribute    | Type    | Default | Description |
 |--------------|---------|---------|-------------|
 | `type`       | string  | —       | **Required.** `text` `checkbox` `dropdown` `radio` `button` |
-| `name`       | string  | —       | **Required.** Field name in the PDF form |
-| `value`      | string  | —       | Default value. A text field and a dropdown draw it in the field (see [Value](#value)) |
-| `label`      | string  | —       | Visible label (for checkbox, radio, button) |
+| `name`       | string  | —       | **Required.** Field name in the PDF form. A radio button's form field is its `group`, so its `name` names it in errors only |
+| `value`      | string  | —       | Default value. A text field and a dropdown draw it in the field (see [Value](#value)). **Required** on a radio button: what the form sends when it is chosen |
+| `label`      | string  | —       | A push button's caption. An error on the other kinds, which draw no label: write a `text` beside them |
 | `options`    | string  | —       | Comma-separated options for `dropdown` |
-| `group`      | string  | —       | Radio group name |
+| `group`      | string  | —       | **Required** on a radio button: the name the buttons of one choice share (see [Radio group](#radio-group)) |
 | `checked`    | boolean | false   | Initial checked state (checkbox/radio) |
 | `required`   | boolean | false   | Mark field as required |
 | `readonly`   | boolean | false   | Prevent editing |
@@ -19,6 +19,8 @@ Creates an interactive PDF form element. Fields are only active in PDF viewers t
 | `action-url` | URL     | —       | Submit URL (button) |
 | `width`      | token/length | —      | Field width |
 | `height`     | token/length | —      | Field height: a length, or a name from the `height` row of [tokens](?p=xml/schema#tokens) |
+| `background` | color   | —       | Background color; a push button's is blue without one. Not on a radio button |
+| `border`     | string  | —       | Border: `"1pt #cccccc"`, a width and a color. Not on a radio button |
 | `ocg` | string | — | `screen`: shown only on screen. `print` is an error: a field in print content could be filled nowhere. See [Print and screen content](?p=print-and-screen#links-and-form-fields) |
 
 ## Font
@@ -67,6 +69,14 @@ The `value` of a text field and the selected value of a dropdown are drawn in th
 ```
 
 ## Radio group
+
+The buttons of one choice share a `group`, and the group is the field the
+form holds, with the value of the button chosen. Each button has a `value`,
+which is what the form sends when it is chosen. A radio button with no
+`group` or no `value` is an error. `required` or `readonly` on any button of
+a group makes the whole group required or read-only, as `required` on one
+radio button of a group does in HTML. A radio button is drawn as a circle,
+so `background` and `border` on one are errors.
 
 ```xml
 <column gap="xs">

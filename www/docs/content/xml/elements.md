@@ -596,11 +596,11 @@ PDF form field.
 | Attribute     | Type    | Default | Description |
 |---------------|---------|---------|-------------|
 | `type`       | string  | —       | **Required.** `text` `checkbox` `dropdown` `radio` `button` |
-| `name`       | string  | —       | **Required.** Field name in the PDF form |
-| `value`      | string  | —       | Default value. A text field and a dropdown draw it in the field: see [Value](?p=doc/layout/field#value) |
-| `label`      | string  | —       | Visible label (checkbox, radio, button) |
+| `name`       | string  | —       | **Required.** Field name in the PDF form. A radio button's form field is its `group`, so its `name` names it in errors only |
+| `value`      | string  | —       | Default value. A text field and a dropdown draw it in the field: see [Value](?p=doc/layout/field#value). **Required** on a radio button: what the form sends when it is chosen |
+| `label`      | string  | —       | A push button's caption. An error on the other kinds, which draw no label: write a `text` beside them |
 | `options`    | string  | —       | Comma-separated options (dropdown) |
-| `group`      | string  | —       | Radio group name |
+| `group`      | string  | —       | **Required** on a radio button: the name the buttons of one choice share. See [Radio group](?p=doc/layout/field#radio-group) |
 | `checked`    | boolean | false   | Initial checked state (checkbox/radio) |
 | `required`   | boolean | false   | Mark field as required |
 | `readonly`   | boolean | false   | Prevent editing |
@@ -608,6 +608,8 @@ PDF form field.
 | `action-url` | URL     | —       | Submit URL (button) |
 | `width`      | token/length| —       | Field width |
 | `height`     | token/length | —      | Field height: a length, or a name from the `height` row of `tokens` |
+| `background` | color   | —       | Background color; a push button's is blue without one. Not on a radio button |
+| `border`     | BorderValue | —   | Border: `"1pt #cccccc"`, a width and a color. Not on a radio button |
 | `debug`      | boolean | false   | Draw the box outline |
 | `ocg` | string | — | `screen`: shown only on screen. `print` is an error: a field in print content could be filled nowhere. See [Print and screen content](?p=print-and-screen#links-and-form-fields) |
 

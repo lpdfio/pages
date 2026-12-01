@@ -210,7 +210,6 @@ A document holds an optional `meta`, an optional `output`, optional `attachments
 | `background`  | color or `gradient:name` | inherit | Section background. A gradient spans the page |
 | `ruling`      | string  | —        | The name of a [ruling](?p=xml/schema#rulings) of the tokens, whose lines are drawn on every page, under everything else and over the background |
 | `footnote-counter` | string | inherit | Where the numbers of the [footnotes](?p=doc/layout/footnote) in this section start over: `page`, `section` or `document`. Overrides the document's |
-| `title`       | string  | —        | Section title. Accepted, but not used: the PDF's outline takes its entries from bookmarks |
 | `type`        | string  | —        | `toc`: the section is the document's [table of contents](?p=doc/toc), laid out last with the data `$toc`. One per document |
 | `toc-indent-step` | token/length | `12pt` | In a table of contents, the left padding an entry gets for each level below the first |
 | `page-start`  | whole number | —   | The number of the section's first page, which starts a new run of pages: `1` restarts the count. 1 or more. Without it the pages count on from the section before. See [Page numbers](?p=doc/section#page-numbers) |
@@ -431,7 +430,6 @@ Horizontal (or vertical) rule.
 | `direction` | string  | `horizontal` | `horizontal` or `vertical` |
 | `color`     | color   | `#000000`    | Line color |
 | `thickness` | token/length| `1pt`        | Line thickness. Tokens are border sizes: `xs` 0.5pt up to `xxl` 4pt |
-| `debug`     | boolean | false        | Draw the box outline |
 | `ocg` | string | — | `print` or `screen`: shown only in print, or only on screen. See [Print and screen content](?p=print-and-screen) |
 
 ### `img` (layout)
@@ -449,7 +447,6 @@ Inline image.
 | `border`     | BorderValue | —   | Border, drawn on the edge of the box |
 | `radius`     | token/length| `0`     | Corner radius: rounds the box, and clips the picture to rounded corners |
 | `paginate`   | string  | —       | Page breaks: `no` `break-before` `break-after` `keep-next`. See [Page breaks](?p=doc/layout#page-breaks) |
-| `debug`      | boolean | false   | Draw the box outline |
 | `ocg` | string | — | `print` or `screen`: shown only in print, or only on screen. See [Print and screen content](?p=print-and-screen) |
 
 `width="fill"` makes the picture as wide as the room it has: the column it is in, what the line of a row leaves after the other children (shared with the other `fill` children), or a table cell. Its height follows its proportions, and a `height` limits it. See [Image](?p=doc/layout/img#fill-the-slot).
@@ -610,7 +607,6 @@ PDF form field.
 | `height`     | token/length | —      | Field height: a length, or a name from the `height` row of `tokens` |
 | `background` | color   | —       | Background color; a push button's is blue without one. Not on a radio button |
 | `border`     | BorderValue | —   | Border: `"1pt #cccccc"`, a width and a color. Not on a radio button |
-| `debug`      | boolean | false   | Draw the box outline |
 | `ocg` | string | — | `screen`: shown only on screen. `print` is an error: a field in print content could be filled nowhere. See [Print and screen content](?p=print-and-screen#links-and-form-fields) |
 
 ### `region`
@@ -619,7 +615,7 @@ Pinned header or footer that repeats across pages. Only allowed directly inside 
 
 | Attribute | Type   | Default | Description |
 |-----------|--------|---------|-------------|
-| `pin`     | string | —       | **Required.** `top` or `bottom`, or `inset` for a block inside the section's columns. `left` and `right` pass validation but are not implemented yet |
+| `pin`     | string | —       | **Required.** `top` or `bottom`, or `inset` for a block inside the section's columns |
 | `page`    | string | `each`  | `each` `first` `last` `odd` `even`, or numbers and ranges such as `2-last`. `odd` and `even` follow the number printed on the page, and the rest count the section's own pages: see [Odd and even pages](?p=doc/layout#odd-and-even-pages). An inset on `last` goes on the last page of the flow filled without it, and stays there if it pushes text on to a new page |
 | `top`     | length | —     | An inset only, and required with it: how far below the top of the columns it starts |
 | `height`  | length | —     | An inset only, and required with it: how tall it is. Content taller than it is clipped at its foot; an inset that reaches below the room the headers and footers leave is an error |

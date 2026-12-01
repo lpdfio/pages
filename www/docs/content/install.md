@@ -656,7 +656,7 @@ In JavaScript the constants are exported by the package, `import { Orientation }
 | `PdfUaPart` | Part1 | `pdfua` of the output |
 | `PdfXVersion` | Version4 | `pdfx` of the output |
 | `Permission` | All, Print, Modify, Copy, Annotate, FillForms, Accessibility, Assemble | the words of `allow` of the output |
-| `Pin` | Top, Bottom, Left, Right, Inset | `pin` of a region |
+| `Pin` | Top, Bottom, Inset | `pin` of a region |
 | `QrEcLevel` | L, M, Q, H | `ec` of a `qr` |
 | `RowKeep` | WithNext | `keep` of a row |
 | `RulingOrigin` | Page, Margin | `origin` of a ruling |

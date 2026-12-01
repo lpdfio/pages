@@ -98,6 +98,7 @@ The margin belongs to the layout because only the flow uses it. The document and
 - On an element repeated with `data-source`, the break applies to each copy, so `break-before` puts every item on a page of its own.
 - `keep-next` holds only when the two elements fit on one page together. When they don't, both stay where they would be without it. With `debug="true"` on the element, a red note in the PDF says the rule was ignored.
 - An element with `no` that is taller than a page starts on a new page and is cut at the bottom of it, above the footer. With `debug="true"` on the element, a red note at the top of the next page says so. Use `no` on elements shorter than a page.
+- An `img` takes no `debug`, so it gets neither note.
 - On a `td`, `paginate` has no effect: a table row never splits.
 
 ## Text color in a box
@@ -175,7 +176,7 @@ The shapes of a [layer](?p=doc/layer/rect) (`rect`, `circle` and `ellipse`) take
 
 | Attribute | Type   | Default | Description |
 |-----------|--------|---------|-------------|
-| `pin`     | string | —       | **Required.** `top` or `bottom`, or `inset` for a block inside the section's columns. `left` and `right` pass validation but are not implemented yet |
+| `pin`     | string | —       | **Required.** `top` or `bottom`, or `inset` for a block inside the section's columns |
 | `page`    | string | `each`  | Which pages show the region: `each`, `first`, `last`, `odd`, `even`, or a range like `2-last`. `odd` and `even` follow the number printed on the page: see [Odd and even pages](#odd-and-even-pages) |
 | `col`, `colspan`, `top`, `height` | — | — | Where an inset is in the columns: see [Insets](?p=doc/section#insets). An error on a region pinned to an edge |
 | `debug`   | boolean | false  | Render the region's box for debugging |

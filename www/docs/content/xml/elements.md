@@ -609,7 +609,7 @@ PDF form field.
 | `width`      | token/length| —       | Field width |
 | `height`     | token/length | —      | Field height: a length, or a name from the `height` row of `tokens` |
 | `background` | color   | —       | Background color; a push button's is blue without one. Not on a radio button |
-| `border`     | string  | —       | Border: `"1pt #cccccc"`, a width and a color. Not on a radio button |
+| `border`     | BorderValue | —   | Border: `"1pt #cccccc"`, a width and a color. Not on a radio button |
 | `debug`      | boolean | false   | Draw the box outline |
 | `ocg` | string | — | `screen`: shown only on screen. `print` is an error: a field in print content could be filled nowhere. See [Print and screen content](?p=print-and-screen#links-and-form-fields) |
 

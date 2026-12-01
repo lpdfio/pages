@@ -154,7 +154,7 @@ A merge refuses a file it would print wrong, where it can tell. Each of these is
 
 A file that opens without a password but has an owner password is read as any other: the owner password only restricts what the file allows. An empty signature field is not a signature, and does not need `allowSigned`.
 
-A merge with no files, or with more than 1,000, is an error too, and so is a merge that runs past the engine's `timeout` or needs more than its `maxMemoryMb`.
+A merge with no files, or with more than 1,000, is an error too, and so is a page whose content streams, when it has several, are more than 256 MiB once decoded together, an object nested more than 128 levels deep, and a merge that runs past the engine's `timeout` or needs more than its `maxMemoryMb`.
 
 ## Without a license key
 

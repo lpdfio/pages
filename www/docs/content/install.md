@@ -468,6 +468,28 @@ composer require lpdfio/lpdf:~0.22.0
 
 :::
 
+## JavaScript in a browser
+
+The JavaScript SDK renders in a web page through its browser entry, `@lpdfio/lpdf/browser`. Serve the engine, `lpdf_bg.wasm` from the package's `dist/wasm` folder, as a file of the site, and give its URL to `initLpdf` with the license key:
+
+```javascript
+import { initLpdf } from '@lpdfio/lpdf/browser'
+
+const lpdf = await initLpdf('/assets/lpdf_bg.wasm', licenseKey)
+
+const font = await fetch('/fonts/inter.ttf')
+lpdf.loadFont('inter', new Uint8Array(await font.arrayBuffer()))
+
+const pdf = await lpdf.render(xml)
+```
+
+What `initLpdf` returns has `render`, `stamp`, `merge` and `checkLicenseKey`, as the engine has in Node.js, and `loadFont`, `loadImage`, `loadFile`, `loadProfile` and `loadMarkdownStyles`. Its third argument takes the engine's options, `timeout` and `maxMemoryMb`, as below. Renders, stamps and merges run one at a time on a Web Worker, so the page stays responsive. The worker starts from a `blob:` URL: a page with a Content-Security-Policy allows `blob:` in `worker-src`, and `'wasm-unsafe-eval'` in its `script-src`, or its `default-src` where it sets no `script-src`, for the engine `initLpdf` compiles.
+
+Two things differ from Node.js:
+
+- A browser reads no `src`. A font, an image, a file and a press profile come from the `load` methods, called before the render, under the name or the `ref` the document gives them, and a file of Markdown rules under the `src` that names it in `markdown-styles`.
+- It has none of the builders (`L`, `LChart`, `LMarkdown`), no `CanvasTransform`, no `LCrossIndustryInvoice` and no `toXml`. `render` takes the XML of a document, or a `PdfDocument` tree made elsewhere.
+
 ## Time limit
 
 A render stops after 5 seconds with the SDK's render error, which names the limit: `The render timed out after 5 seconds.` A PDF renders in milliseconds, so a render that runs that long is a document far larger than usual or a fault in the engine, and stopping it frees the thread or the process it held. `timeout` on the engine sets another limit, in seconds, and `timeout: 0` sets none. A render stopped at its limit leaves the engine as it was, and the next render runs as usual.
@@ -480,7 +502,7 @@ import { L } from '@lpdfio/lpdf'
 const engine = L.engine({ timeout: 60 })
 ```
 
-A render runs on a worker thread, one at a time, so it doesn't hold up the event loop. At its limit the render rejects with an `LpdfRenderError`, the worker is stopped, and the next render starts a new one. In the browser, `initLpdf(wasmUrl, licenseKey, { timeout: 60 })` takes the same option, and renders run on a Web Worker started from a `blob:` URL: a page with a Content-Security-Policy allows `blob:` in `worker-src`.
+A render runs on a worker thread, one at a time, so it doesn't hold up the event loop. At its limit the render rejects with an `LpdfRenderError`, the worker is stopped, and the next render starts a new one. In the browser, `initLpdf(wasmUrl, licenseKey, { timeout: 60 })` takes the same option, and renders run on a Web Worker started from a `blob:` URL: a page with a Content-Security-Policy allows `blob:` in `worker-src`, and `'wasm-unsafe-eval'` in its `script-src`, or its `default-src` where it sets no `script-src`, for the engine `initLpdf` compiles.
 :::
 
 ::: sdk python

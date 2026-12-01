@@ -175,7 +175,7 @@ The shapes of a [layer](?p=doc/layer/rect) (`rect`, `circle` and `ellipse`) take
 
 | Attribute | Type   | Default | Description |
 |-----------|--------|---------|-------------|
-| `pin`     | string | —       | **Required.** `top` or `bottom`, or `inset` for a block inside the section's columns. `left` and `right` pass validation but are not implemented yet |
+| `pin`     | string | —       | **Required.** `top` or `bottom`, or `inset` for a block inside the section's columns |
 | `page`    | string | `each`  | Which pages show the region: `each`, `first`, `last`, `odd`, `even`, or a range like `2-last`. `odd` and `even` follow the number printed on the page: see [Odd and even pages](#odd-and-even-pages) |
 | `col`, `colspan`, `top`, `height` | — | — | Where an inset is in the columns: see [Insets](?p=doc/section#insets). An error on a region pinned to an edge |
 | `debug`   | boolean | false  | Render the region's box for debugging |

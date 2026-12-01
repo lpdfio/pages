@@ -11,7 +11,6 @@ A `section` is a run of pages inside a document. Each section paginates on its o
 | `background`  | color   | inherit | Page background color |
 | `ruling`      | string  | —       | Draws a [ruling](?p=xml/schema#rulings) of the tokens on every page. See [Ruled and squared pages](#ruled-and-squared-pages) |
 | `footnote-counter` | string | inherit | Where the numbers of the [footnotes](?p=doc/layout/footnote) in this section start over: `page`, `section` or `document`. Overrides the document's |
-| `title`       | string  | —       | Section title. Accepted, but not used: the PDF's outline takes its entries from [bookmarks](?p=doc/layout/bookmark) |
 | `type`        | string  | —       | `toc` makes the section the document's [table of contents](?p=doc/toc) |
 | `toc-indent-step` | token/length | `12pt` | In a table of contents, the indent for each level below the first |
 | `page-start`  | whole number | — | The number of the section's first page, which starts a new run of pages: `1` restarts the count. 1 or more. See [Page numbers](#page-numbers) |
@@ -299,7 +298,7 @@ A step keeps its size on a page of any size, and a count its number of parts. Wi
 
 ## Bookmarking a section
 
-A bookmark as the section's first child adds its first page to the PDF's outline, the bookmarks panel of a viewer. A section's `title` adds no entry.
+A bookmark as the section's first child adds its first page to the PDF's outline, the bookmarks panel of a viewer.
 
 ```xml
 <document size="A4">

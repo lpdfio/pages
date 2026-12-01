@@ -140,6 +140,5 @@ Each of these stops the render with an error that says what to change:
 - two files with the same name
 - a `relationship` that isn't one of the five, or a `mime` that isn't a type and a subtype
 - a file without a name
-- a file over 2 GB
 - `attachments` in a document whose `output` asks for `pdfa="2a"`, `pdfa="2b"`, `pdfa="2u"` or `pdfx`
 - a file named `factur-x.xml` or `xrechnung.xml` in a document that is not PDF/A-3: see [Factur-X / ZUGFeRD](?p=factur-x-zugferd#errors)

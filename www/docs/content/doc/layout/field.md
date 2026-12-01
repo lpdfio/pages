@@ -8,7 +8,7 @@ Creates an interactive PDF form element. Fields are only active in PDF viewers t
 |--------------|---------|---------|-------------|
 | `type`       | string  | —       | **Required.** `text` `checkbox` `dropdown` `radio` `button` |
 | `name`       | string  | —       | **Required.** Field name in the PDF form. A radio button's form field is its `group`, so its `name` names it in errors only |
-| `value`      | string  | —       | A text field's or a dropdown's default value, drawn in the field (see [Value](#value)). **Required** on a radio button: what the form sends when it is chosen. On a checkbox: what the form sends when it is checked, `Yes` without one |
+| `value`      | string  | —       | A text field's or a dropdown's default value, drawn in the field (see [Value](#value)). **Required** on a radio button: what the form sends when it is chosen. On a checkbox: what the form sends when it is checked, `Yes` without one. `Off` is an error on both: a PDF keeps it for the unchecked state |
 | `label`      | string  | —       | A push button's caption. An error on the other kinds, which draw no label: write a `text` beside them |
 | `options`    | string  | —       | Comma-separated options for `dropdown` |
 | `group`      | string  | —       | **Required** on a radio button: the name the buttons of one choice share (see [Radio group](#radio-group)) |
@@ -85,10 +85,10 @@ arrived.
 The buttons of one choice share a `group`, and the group is the field the
 form holds, with the value of the button chosen. Each button has a `value`,
 which is what the form sends when it is chosen. A radio button with no
-`group` or no `value` is an error. `required` or `readonly` on any button of
-a group makes the whole group required or read-only, as `required` on one
-radio button of a group does in HTML. A radio button is drawn as a circle,
-so `background` and `border` on one are errors.
+`group`, no `value` or the value `Off` is an error. `required` or `readonly`
+on any button of a group makes the whole group required or read-only, as
+`required` on one radio button of a group does in HTML. A radio button is
+drawn as a circle, so `background` and `border` on one are errors.
 
 ```xml
 <column gap="xs">

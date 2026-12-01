@@ -597,7 +597,7 @@ PDF form field.
 |---------------|---------|---------|-------------|
 | `type`       | string  | —       | **Required.** `text` `checkbox` `dropdown` `radio` `button` |
 | `name`       | string  | —       | **Required.** Field name in the PDF form. A radio button's form field is its `group`, so its `name` names it in errors only |
-| `value`      | string  | —       | A text field's or a dropdown's default value, drawn in the field: see [Value](?p=doc/layout/field#value). **Required** on a radio button: what the form sends when it is chosen. On a checkbox: what the form sends when it is checked, `Yes` without one |
+| `value`      | string  | —       | A text field's or a dropdown's default value, drawn in the field: see [Value](?p=doc/layout/field#value). **Required** on a radio button: what the form sends when it is chosen. On a checkbox: what the form sends when it is checked, `Yes` without one. `Off` is an error on both: a PDF keeps it for the unchecked state |
 | `label`      | string  | —       | A push button's caption. An error on the other kinds, which draw no label: write a `text` beside them |
 | `options`    | string  | —       | Comma-separated options (dropdown) |
 | `group`      | string  | —       | **Required** on a radio button: the name the buttons of one choice share. See [Radio group](?p=doc/layout/field#radio-group) |

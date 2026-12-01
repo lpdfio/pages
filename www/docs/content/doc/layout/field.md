@@ -9,7 +9,7 @@ Creates an interactive PDF form element. Fields are only active in PDF viewers t
 | `type`       | string  | —       | **Required.** `text` `checkbox` `dropdown` `radio` `button` |
 | `name`       | string  | —       | **Required.** Field name in the PDF form. A radio button's form field is its `group`, so its `name` names it in errors only |
 | `value`      | string  | —       | Default value. A text field and a dropdown draw it in the field (see [Value](#value)). **Required** on a radio button: what the form sends when it is chosen |
-| `label`      | string  | —       | A push button's caption. The other kinds draw no label: write a `text` beside them |
+| `label`      | string  | —       | A push button's caption. An error on the other kinds, which draw no label: write a `text` beside them |
 | `options`    | string  | —       | Comma-separated options for `dropdown` |
 | `group`      | string  | —       | **Required** on a radio button: the name the buttons of one choice share (see [Radio group](#radio-group)) |
 | `checked`    | boolean | false   | Initial checked state (checkbox/radio) |

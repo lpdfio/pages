@@ -16,7 +16,7 @@ Creates an interactive PDF form element. Fields are only active in PDF viewers t
 | `required`   | boolean | false   | Mark field as required |
 | `readonly`   | boolean | false   | Prevent editing |
 | `max-len`    | integer | —       | Maximum text length |
-| `action-url` | URL     | —       | Submit URL (button) |
+| `action-url` | URL     | —       | A push button's target: pressing it posts the form's fields to the URL as a web form (see [Submit](#submit)) |
 | `width`      | token/length | —      | Field width |
 | `height`     | token/length | —      | Field height: a length, or a name from the `height` row of [tokens](?p=xml/schema#tokens) |
 | `background` | color   | —       | Background color; a push button's is blue without one. Not on a radio button |
@@ -34,6 +34,17 @@ A [PDF/A](?p=pdfa) file embeds every font, so a form in it needs a font declared
 ## Value
 
 The `value` of a text field and the selected value of a dropdown are drawn in the field itself, so a viewer shows them at once, before the field has focus. The text is black, in the field's font, from the left edge inside the border, and its size fits the field's height: 55% of it, and never under 6pt, so a taller field has larger text. A value longer than the field is cut off at its border. A viewer that lets the user type picks its own size once the field has focus.
+
+## Submit
+
+A push button with an `action-url` posts the form's fields to that URL when
+it is pressed, as a web form (`application/x-www-form-urlencoded`), the way
+an HTML form posts: each field under its `name`, a radio group under its
+`group`, and a checkbox that isn't checked left out.
+
+Acrobat reads the server's answer as FDF (`application/vnd.fdf`). An HTML
+page or an empty answer makes it show an error, though the fields have
+arrived.
 
 ## Text form
 

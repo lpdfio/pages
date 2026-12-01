@@ -605,7 +605,7 @@ PDF form field.
 | `required`   | boolean | false   | Mark field as required |
 | `readonly`   | boolean | false   | Prevent editing |
 | `max-len`    | integer | —       | Maximum text length |
-| `action-url` | URL     | —       | Submit URL (button) |
+| `action-url` | URL     | —       | A push button's target: pressing it posts the form's fields to the URL as a web form. See [Submit](?p=doc/layout/field#submit) |
 | `width`      | token/length| —       | Field width |
 | `height`     | token/length | —      | Field height: a length, or a name from the `height` row of `tokens` |
 | `background` | color   | —       | Background color; a push button's is blue without one. Not on a radio button |

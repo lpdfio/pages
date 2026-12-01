@@ -47,10 +47,12 @@ in a layer with `opacity`.
 ## Path data
 
 `d` is SVG path data, as a design tool writes it. Each command is a letter
-followed by its numbers, which are plain, in points, with no unit. A space
-or a comma between them can be left out where a letter, a sign or a dot
-starts the next one: `M10 20L30 40h20v-10c5 0 10 5 10 10z` is the same path
-as `M 10 20 L 30 40 L 50 40 L 50 30 C 55 30 60 35 60 40 Z`.
+followed by its numbers, which are plain, in points, with no unit. The space
+after a command's letter can be left out, and so can a space or a comma
+before a letter, before a sign, and before a dot when the number before it
+already has one: `M10 20L30 40h20v-10c5 0 10 5 10 10z` is the same path as
+`M 10 20 L 30 40 L 50 40 L 50 30 C 55 30 60 35 60 40 Z`, and `M1.5.5` is
+`M 1.5 0.5`.
 
 | Command | Description |
 |---------|-------------|
@@ -59,9 +61,9 @@ as `M 10 20 L 30 40 L 50 40 L 50 30 C 55 30 60 35 60 40 Z`.
 | `H x`   | Horizontal line to |
 | `V y`   | Vertical line to |
 | `C x1 y1 x2 y2 x y` | Cubic Bézier |
-| `S x2 y2 x y` | Cubic Bézier whose first control point mirrors the last one of a `C` or `S` just before it |
+| `S x2 y2 x y` | Cubic Bézier whose first control point mirrors the last one of a `C` or `S` just before it, or is the current point after any other command |
 | `Q x1 y1 x y` | Quadratic Bézier |
-| `T x y` | Quadratic Bézier whose control point mirrors the one of a `Q` or `T` just before it |
+| `T x y` | Quadratic Bézier whose control point mirrors the one of a `Q` or `T` just before it, or is the current point after any other command, which draws a straight line |
 | `Z`     | Close path |
 
 A lowercase command takes its numbers relative to the point before it.

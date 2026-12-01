@@ -266,7 +266,7 @@ The Markdown, inside `markdown`: written inline, best in a CDATA section, with t
 
 ## Layout elements
 
-Layout elements live inside `layout`. Every one except `region`, `span` and `bookmark` takes `data-source`, `data-if` and `data-if-not`, and `text`, `barcode` and a chart's `value` take `data-value`. See [Data Binding](?p=data/binding).
+Layout elements live inside `layout`. Every one except `region`, `bookmark` and the `span`, `fn` and `code-span` inside a text takes `data-source`, `data-if` and `data-if-not`, and `text`, `code`, `barcode` and a chart's `value` take `data-value`. A `data-` attribute an element doesn't take is an error. See [Data Binding](?p=data/binding).
 
 ### Shared box attributes
 
@@ -568,7 +568,7 @@ Clickable hyperlink wrapper.
 
 | Attribute | Type    | Description |
 |-----------|---------|-------------|
-| `href`    | URL     | **Required.** Link target: a URL, or `#id` to jump to the bookmark with that id. Fixed: `data-value` does not change it |
+| `href`    | URL     | **Required.** Link target: a URL, or `#id` to jump to the bookmark with that id. `data-href` sets it from the data |
 | `gap`     | spacing | Gap between child elements |
 | `debug`   | boolean | Draw the box outline |
 | `ocg` | string | `print` or `screen`: shown only in print, or only on screen. See [Print and screen content](?p=print-and-screen) |

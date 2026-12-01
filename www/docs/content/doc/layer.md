@@ -130,7 +130,10 @@ Colors have no alpha channel. Text that is only paler can use a lighter color, b
 | `rotate(deg, cx, cy)` | Rotate by `deg` degrees around the point `cx`, `cy` |
 | `matrix(a, b, c, d, e, f)` | A full transform matrix |
 
-The numbers are plain numbers in points, separated by commas or spaces. A number with a unit, such as `translate(10pt 20pt)`, is not read, and the transform does nothing.
+The numbers are plain, in points, separated by commas or spaces. Anything
+else is an error that names the transform: a number with a unit, such as
+`translate(10pt 20pt)`, another form, such as `skewX(30)`, and two
+transforms, such as `translate(10 20) scale(2)`, which go in one `matrix`.
 
 To combine opacity and a transform, put both on one layer.
 

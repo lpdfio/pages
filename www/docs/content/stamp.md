@@ -164,7 +164,7 @@ A PNG with transparency keeps it, so a seal or a signature shows the page throug
 The output is the input, byte for byte, with an incremental update after it, which adds the images and the pages they change. Nothing before it is rewritten:
 
 - **An owner password** stays, with its permissions: the stamp writes its update under the file's own encryption. A PDF that needs a password to open is an error, since the stamp can't read it.
-- **A digital signature** made before the stamp shows as invalid in Acrobat, and so does a certification. The bytes it signed stay as they were, but the stamp changes a page after signing, which Acrobat doesn't accept. Stamp first, then sign: a digital signature applied after the stamp covers it.
+- **A digital signature** made before the stamp keeps the bytes it signed, but Acrobat shows it as invalid: the stamp changes a page after signing, which Acrobat doesn't accept. Stamp first, then sign: a digital signature applied after the stamp covers it.
 - **PDF/A.** A PDF/A file of part 1, 2 or 3 stays PDF/A: the images are drawn in sRGB, at 8 bits, and a page with transparency gets the color space PDF/A asks for. PDF/A-1 allows no transparency, so a PNG with transparency on a PDF/A-1 file is an error: give it a PNG without transparency, flattened onto white.
 - **Tagged PDFs.** Each image is drawn as an artifact, which a screen reader skips, so a [PDF/UA](?p=pdfua) file stays PDF/UA.
 

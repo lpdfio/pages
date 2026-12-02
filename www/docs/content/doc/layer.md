@@ -138,6 +138,19 @@ transforms, such as `translate(10 20) scale(2)`, which go in one `matrix`.
 
 To combine opacity and a transform, put both on one layer.
 
+## Limits
+
+Each number in a layer is 1,000,000 at most, either side of zero, as it is
+written, a length counted in points: 1,000,000pt is about 350 m, far past
+any page. The limit holds for each element's position, size, `radius`,
+`stroke-width`, `stroke-dash` and `shadow` offsets, a line's ends, each
+number of a path's data, the `width` and `height` of a `text-at`, `img-at`
+and `barcode-at`, the layer's `clip`, and each number of its `transform`,
+a factor of `scale` or `matrix` too. A rotation's angle has no limit.
+
+A number past it is an error that names the element and the number:
+`x '2000000' is past the limit of 1,000,000pt a layer takes, either side of zero`.
+
 ## Data in a layer
 
 Data binding reaches layers, with two limits.

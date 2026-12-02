@@ -69,6 +69,10 @@ already has one: `M10 20L30 40h20v-10c5 0 10 5 10 10z` is the same path as
 A lowercase command takes its numbers relative to the point before it.
 Numbers after a command's own draw it again, without its letter.
 
+Each number is 1,000,000 at most, either side of zero, a relative one as
+it is written, whatever point it reaches. See
+[Layer, limits](?p=doc/layer#limits).
+
 An arc (`A` or `a`) is an error that names it: draw it with `C` curves. Path
 data that can't be read is an error that names the character where it
 stops, a number with a unit among it.

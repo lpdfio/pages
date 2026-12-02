@@ -157,7 +157,7 @@ The image keeps its proportions: it is never distorted and never cut. It fills t
 
 Sharpness comes from the pixels you send. A signature pad exported at 2× or 3× gives enough; upscaling a small PNG before sending it blurs it as `fill` does.
 
-A PNG with transparency keeps it, so a seal or a signature shows the page through. Every color type and bit depth of PNG is read, black-and-white scans at 1 bit included; an interlaced PNG is an error. Other image formats are not taken: convert a JPEG to PNG first.
+A PNG with transparency keeps it, so a seal or a signature shows the page through: an alpha channel, the transparent entries of a palette, and the one transparent color a gray or RGB PNG can name, which a PNG optimizer often writes for a logo whose pixels are either opaque or clear. Every color type and bit depth of PNG is read, black-and-white scans at 1 bit included; an interlaced PNG is an error. Other image formats are not taken: convert a JPEG to PNG first.
 
 ## What stays as it was
 

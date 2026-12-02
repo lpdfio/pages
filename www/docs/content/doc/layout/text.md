@@ -102,12 +102,17 @@ on one line: `10&#160;kg`, `p.&#160;12`. There are two: U+00A0, which XML
 writes as `&#160;` and [Markdown](?p=doc/markdown) as `&nbsp;` too, and the
 narrow U+202F, `&#8239;`, which French writes between the thousands of a
 number. Unlike other whitespace, a no-break space doesn't collapse: each one
-is drawn, with the font's glyph for it.
+is drawn, with the font's glyph for it. In code, a string holds the character
+or its escape: ` ` and ` ` in JavaScript, Python, Java and C#, and
+`\u{00A0}` and `\u{202F}` in a double-quoted PHP string.
+
+In this column, plain spaces would leave `10` and `1` at the ends of the first
+lines; the no-break spaces take the weight and the amount down whole.
 
 ```xml
-<column width="120pt" gap="xs">
+<column width="140pt" gap="xs">
   <text>Net weight of the parcel: 10&#160;kg</text>
-  <text>Total due: 1&#8239;234,50&#160;€</text>
+  <text>Total due for this order: 1&#8239;234,50&#160;€</text>
 </column>
 ```
 

@@ -103,7 +103,7 @@ writes as `&#160;` and [Markdown](?p=doc/markdown) as `&nbsp;` too, and the
 narrow U+202F, `&#8239;`, which French writes between the thousands of a
 number. Unlike other whitespace, a no-break space doesn't collapse: each one
 is drawn, with the font's glyph for it. In code, a string holds the character
-or its escape: ` ` and ` ` in JavaScript, Python, Java and C#, and
+or its escape: `\u00A0` and `\u202F` in JavaScript, Python, Java and C#, and
 `\u{00A0}` and `\u{202F}` in a double-quoted PHP string.
 
 In this column, plain spaces would leave `10` and `1` at the ends of the first

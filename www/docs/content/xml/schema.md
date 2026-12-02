@@ -136,6 +136,7 @@ A length is a number and a unit: `pt` (a point, 1/72 in), `mm` or `in`. Every at
 | The six values of a [token](#tokens) row | a length |
 | A custom page `size`, such as `"210mm 297mm"` | two lengths |
 | Layer positions and sizes: `x` `y` `width` `height` `r` `rx` `ry` `x1`…`y2`, and a layer's `radius` and `stroke-width` | a length |
+| `stroke-dash` of a layer's shapes and of a `shape` | lengths, the dashes and the gaps in turn, separated by spaces or commas: each 0 or more, and not all 0 |
 | Table `cols` | `fr`, a length, `%` or `auto` |
 
 A length in another unit is an error that says what it expects: `invalid space value: '2cm': expected a slot from xs to xxl or a length in pt, mm or in`. A layer's `x`, `y` and the line ends are signed, so they accept negative numbers: `-18pt`.

@@ -24,20 +24,20 @@ The engine draws a value axis on the left, from zero in round steps, `$0`, `$10,
 | `width`          | token/length | `fill`  | Width of the whole chart |
 | `direction`      | string       | `vertical` | Bars only: `vertical`, or `horizontal`, which lists the categories down the left side. See [Horizontal bars](#horizontal-bars) |
 | `stacked`        | boolean      | false   | Bars and areas only: stacks the bars of a category, or the areas of the series. See [Stacked bars](#stacked-bars) and [Areas](#areas) |
-| `prefix`, `suffix` | string     | —       | Written around every number of the chart: `$`, `%`, ` ms`. See [Numbers](#numbers) |
-| `decimals`       | 0–6          | as written | The decimals of the value labels, and of the shares in the legend of a pie or a donut, which are whole numbers unless it says otherwise |
-| `min`, `max`     | number       | —       | A number the value axis reaches at least. They only widen it. See [The axis and the labels](#the-axis-and-the-labels) |
-| `thousands-mark` | string       | `,`     | One character between the groups of three digits, or empty for none |
-| `decimal-mark`   | string       | `.`     | One character before the decimals |
-| `gap`            | token/length | `s`     | The space between the plot and its step labels, its category labels and its legend |
+| `prefix`, `suffix` | string     | —       | Written around every number of the chart: `$`, `%`, ` ms`. Bars, lines and areas only. See [Numbers](#numbers) |
+| `decimals`       | 0–6          | as written | The decimals of the value labels, and of the shares in the legend of a pie or a donut, which are whole numbers unless it says otherwise. Not on a sparkline |
+| `min`, `max`     | number       | —       | A number the value axis reaches at least. They only widen it. Not on a pie or a donut. See [The axis and the labels](#the-axis-and-the-labels) |
+| `thousands-mark` | string       | `,`     | One character between the groups of three digits, or empty for none. Bars, lines and areas only |
+| `decimal-mark`   | string       | `.`     | One character before the decimals. Not on a sparkline |
+| `gap`            | token/length | `s`     | The space between the plot and its step labels, its category labels and its legend. Not on a sparkline |
 | `bar-gap`        | token/length | a tenth of a bar | The space between the bars of one category. Bars only |
 | `category-gap`   | token/length | a quarter of a category | The space between categories. Bars only |
-| `legend`         | string       | `bottom` with two series, `none` with one, `right` for a pie or a donut | `bottom`, `top`, `right` or `none` |
-| `value-labels`   | boolean      | false   | Writes each value at the end of its bar or over its point, or under it at a low point |
-| `stroke-width`   | length       | `1.5pt`, `1pt` for a sparkline | The width of every line of a line, an area or a sparkline. `0` draws none, so an area is its fill alone |
+| `legend`         | string       | `bottom` with two series, `none` with one, `right` for a pie or a donut | `bottom`, `top`, `right` or `none`. Not on a sparkline |
+| `value-labels`   | boolean      | false   | Writes each value at the end of its bar or over its point, or under it at a low point. Bars, lines and areas only |
+| `stroke-width`   | length       | `1.5pt`, `1pt` for a sparkline | The width of every line of a line, an area or a sparkline. `0` draws none, so an area is its fill alone. Lines, areas and sparklines only |
 | `hole`           | `0.1` to `0.9` | `0.6` | Donuts only: the hole as a share of the donut's size. See [Pies and donuts](#pies-and-donuts) |
 | `hole-text`      | string       | —       | Donuts only: a text in the middle of the hole, as it should read. `data-hole-text` reads it from the data |
-| `font`, `font-size`, `color` | | the text's around it | The chart's text: its labels, steps and legend, and the color of its zero line. A sparkline, which has no text, draws its line in `color` |
+| `font`, `font-size`, `color` | | the text's around it | The chart's text: its labels, steps and legend, and the color of its zero line. A sparkline, which has no text, takes `color` alone and draws its line in it |
 | `alt`            | string       | —       | What the chart shows, for a [tagged document](?p=pdfua). See [Accessibility](#accessibility) |
 
 A `series` takes `label`, its entry in the legend, and `color`, its bars', line's or area's. A `category` takes `label`, written by its bars or under its point, and `color`, the color of its bar in a bar chart of one series, or of its slice in a pie or a donut. A `value` is a plain number, such as `41200`, `-3.5` or `0.25`, and an empty `<value/>` is no value: no bar, and a gap in a line. All three take `data-source`, `data-if` and `data-if-not`, `series` and `category` `data-label` and `data-color`, and `value` `data-value`. See [From the data](#from-the-data).
@@ -205,12 +205,25 @@ A share price between $98.40 and $103.95, on an axis from $98 to $104, with its 
 
 With no data, it renders as written: one slice for Rent.
 
-- **The legend** is at the right, and lists each slice's color, its label and its share of the whole as a percent: `Rent 22%`, `Salaries 73%`, `Travel 5%`. `legend` places it at the `bottom` or the `top`, and `none` drops it, for a chart that something else names. The share is a whole number unless `decimals` gives it decimals, and it is written with `decimal-mark`. A share has no `prefix`, `suffix` or thousands mark, which a pie and a donut refuse. A label too wide for the legend shortens, and its share stays.
+- **The legend** is at the right, and lists each slice's color, its label
+  and its share of the whole as a percent: `Rent 22%`, `Salaries 73%`,
+  `Travel 5%`. `legend` places it at the `bottom` or the `top`, and `none`
+  drops it, for a chart that something else names. The share is a whole
+  number unless `decimals` gives it decimals, and it is written with
+  `decimal-mark`. A share has no `prefix`, `suffix` or thousands mark, which
+  a pie and a donut refuse. A label too wide for the legend shortens, and
+  its share stays.
 - **The colors** are the palette's, in the order of the categories, started over past the eighth. `color`, or `data-color` from the data, sets the color of a slice.
 - **A zero or a missing value** draws no slice. A zero still has its entry in the legend, `0%`, and a missing value, an empty `<value/>`, has its label alone.
 - **`hole`** sets a donut's hole as a share of its size, from `0.1` to `0.9`, `0.6` by default: `0.8` is a thin ring and `0.5` a thick one.
 - **`hole-text`**, or `data-hole-text` from the data, is written in the middle of the hole as it is given, such as a total or a share. The engine adds nothing up. A text too wide for the hole wraps at spaces onto three lines at most, and what still doesn't fit ends in an ellipsis. A hole too small for a line of text holds none.
-- **Refused**, with an error that names it: a negative value, values that add up to zero, a `series`, and what only an axis or a line uses, `value-labels`, `prefix`, `suffix`, `thousands-mark`, `min`, `max` and `stroke-width`, since a pie has no axis, writes no value beside a slice and draws no line. `hole` and `hole-text` are a donut's alone. See [Which kind takes which](#which-kind-takes-which).
+- **Refused**, with an error that names it: a negative value, values that
+  add up to zero, a `series`, what only an axis or a line uses,
+  `value-labels`, `prefix`, `suffix`, `thousands-mark`, `min`, `max` and
+  `stroke-width`, since a pie has no axis, writes no value beside a slice
+  and draws no line, and what only bars or areas use, `direction`,
+  `stacked`, `bar-gap` and `category-gap`. `hole` and `hole-text` are a
+  donut's alone. See [Which kind takes which](#which-kind-takes-which).
 
 A share of a whole, such as a task that is 72% done, is a thin ring with its text in the hole and no legend:
 
@@ -340,7 +353,13 @@ The number of series can come from the data too: `data-source` on `series` repea
 
 ## Numbers
 
-The steps of the axis and the value labels are numbers the engine writes. The marks are `thousands-mark` and `decimal-mark`, with `prefix` and `suffix` around the number, and any style is two characters: `thousands-mark="." decimal-mark=","` writes `1.234,5`, and a space for `thousands-mark` writes `1 234,5`. The two marks the same are an error. A pie or a donut writes shares with `decimal-mark` alone, so `decimal-mark=","` is enough there.
+The steps of the axis and the value labels are numbers the engine writes.
+The marks are `thousands-mark` and `decimal-mark`, with `prefix` and
+`suffix` around the number, and any style is two characters:
+`thousands-mark="." decimal-mark=","` writes `1.234,5`, and a space for
+`thousands-mark` writes `1 234,5`. The two marks the same are an error. A
+pie or a donut writes shares with `decimal-mark` alone, so
+`decimal-mark=","` is enough there.
 
 ```xml
 <chart type="bar" height="140pt" thousands-mark="." decimal-mark="," suffix=" €" value-labels="true">
@@ -354,7 +373,12 @@ The steps of the axis and the value labels are numbers the engine writes. The ma
 
 ## Colors and spacing
 
-Without `color`, the series, or the categories of a pie or a donut, take a fixed palette of eight in order, and it starts over past the eighth. `color` takes a color or a name from the document's [colors](?p=xml/schema#colors), on a series, or on a category in a bar chart of one series, a pie or a donut, as `data-color` does from the data. On a category of any other chart it is an error.
+Without `color`, the series, or the categories of a pie or a donut, take a
+fixed palette of eight in order, and it starts over past the eighth. `color`
+takes a color or a name from the document's [colors](?p=xml/schema#colors),
+on a series, or on a category in a bar chart of one series, a pie or a
+donut, as `data-color` does from the data. On a category of any other chart
+it is an error.
 
 `gap`, `bar-gap` and `category-gap` set the room, and `legend` picks one of fixed places:
 

@@ -143,6 +143,8 @@ The names are written in each language's case: `maxGrow` in JavaScript, Java and
 | `scale` | `fit` `fill` | `fit` | How the image is sized in the box |
 | `maxGrow` | number from 1 | `1` | How many times its natural size `fit` may grow an image |
 
+The call takes one option of its own, after the stamps: `allowSigned` (`StampOptions`), which stamps a signed PDF. See [Signed PDFs](#signed-pdfs).
+
 `anchor`, `align`, `justify` and `scale` have constants in each SDK: `Anchor`, `Align` and `StampScale`, such as `Anchor.BottomRight`, `Align.End` and `StampScale.Fill`, in the language's case, as under [Constants](?p=install#constants). In TypeScript each option takes its constant's type, so a word that is none of its values doesn't compile.
 
 The box is placed as a [layer element](?p=doc/layer) is, on the page as a viewer shows it: its crop box, turned the way the PDF turns it. On a page the PDF rotates, the box turns with the page, so the image stands upright to the reader. A page shown in landscape has its `x` across the landscape width.
@@ -164,9 +166,113 @@ A PNG with transparency keeps it, so a seal or a signature shows the page throug
 The output is the input, byte for byte, with an incremental update after it, which adds the images and the pages they change. Nothing before it is rewritten:
 
 - **An owner password** stays, with its permissions: the stamp writes its update under the file's own encryption. A PDF that needs a password to open is an error, since the stamp can't read it.
-- **A digital signature** made before the stamp keeps the bytes it signed, but Acrobat shows it as invalid: the stamp changes a page after signing, which Acrobat doesn't accept. Stamp first, then sign: a digital signature applied after the stamp covers it.
+- **A digital signature** made before the stamp keeps the bytes it signed, but Acrobat shows it as invalid, so a signed PDF is an error unless you allow it: see [Signed PDFs](#signed-pdfs).
 - **PDF/A.** A PDF/A file of part 1, 2 or 3 stays PDF/A: the images are drawn in sRGB, at 8 bits, and a page with transparency gets the color space PDF/A asks for. PDF/A-1 allows no transparency, so a PNG with transparency on a PDF/A-1 file is an error: give it a PNG without transparency, flattened onto white.
 - **Tagged PDFs.** Each image is drawn as an artifact, which a screen reader skips, so a [PDF/UA](?p=pdfua) file stays PDF/UA.
+
+## Signed PDFs
+
+A PDF with a digital signature in it is an error: a signature field that holds a signature, or a certifying signature. The stamp would keep the bytes the signature covers, but Acrobat shows the signature as invalid ("Document has been altered or corrupted since it was signed"), since the stamp changes a page after signing. Stamp first, then sign: a signature applied after the stamp covers it. An empty signature field is not a signature, and the file stamps as any other.
+
+When the stamp matters more than the signature, such as a PAID stamp on a supplier's signed invoice that you keep for your own records, `allowSigned` stamps the file anyway, and Acrobat then shows its signature as invalid. It is an option of the call, after the stamps, and is off by default. The name is written in each language's case: `allowSigned` in JavaScript and PHP, `allow_signed` in Python, `AllowSigned` in C#, and `allowSigned(…)` in Java.
+
+::: sdk js
+
+```javascript
+import { readFile, writeFile } from 'node:fs/promises'
+import { L } from '@lpdfio/lpdf'
+
+const engine = L.engine()
+
+const invoice = await readFile('signed-invoice.pdf')
+const paid = await readFile('paid.png')
+
+const stamped = await engine.stamp(invoice, [
+    { image: paid, page: '1', anchor: 'top-right', x: '-36pt', y: '36pt', width: '120pt', height: '48pt' },
+], { allowSigned: true })
+await writeFile('invoice-paid.pdf', stamped)
+```
+:::
+
+::: sdk python
+
+```python
+from pathlib import Path
+from lpdf import L, StampAttr, StampOptions
+
+engine = L.engine()
+
+invoice = Path('signed-invoice.pdf').read_bytes()
+paid = Path('paid.png').read_bytes()
+
+stamped = engine.stamp(invoice, [
+    StampAttr(image=paid, page='1', anchor='top-right', x='-36pt', y='36pt', width='120pt', height='48pt'),
+], StampOptions(allow_signed=True))
+Path('invoice-paid.pdf').write_bytes(stamped)
+```
+:::
+
+::: sdk java
+
+```java
+import io.lpdf.L;
+import io.lpdf.StampAttr;
+import io.lpdf.StampOptions;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+
+var engine = L.engine();
+
+byte[] invoice = Files.readAllBytes(Path.of("signed-invoice.pdf"));
+byte[] paid = Files.readAllBytes(Path.of("paid.png"));
+
+byte[] stamped = engine.stamp(invoice, List.of(
+    new StampAttr().image(paid).page("1").anchor("top-right").x("-36pt").y("36pt").width("120pt").height("48pt")
+), new StampOptions().allowSigned(true));
+Files.write(Path.of("invoice-paid.pdf"), stamped);
+```
+:::
+
+::: sdk dotnet
+
+```csharp
+using Lpdf;
+using Lpdf.Engine;
+
+var engine = L.Engine();
+
+byte[] invoice = await File.ReadAllBytesAsync("signed-invoice.pdf");
+byte[] paid = await File.ReadAllBytesAsync("paid.png");
+
+byte[] stamped = engine.Stamp(invoice, [
+    new StampAttr { Image = paid, Page = "1", Anchor = "top-right", X = "-36pt", Y = "36pt", Width = "120pt", Height = "48pt" },
+], new StampOptions { AllowSigned = true });
+await File.WriteAllBytesAsync("invoice-paid.pdf", stamped);
+```
+:::
+
+::: sdk php
+
+```php
+<?php
+require_once 'vendor/autoload.php';
+
+use Lpdf\Engine\StampAttr;
+use Lpdf\Engine\StampOptions;
+use Lpdf\L;
+
+$engine = L::engine();
+
+$invoice = file_get_contents('signed-invoice.pdf');
+$paid = file_get_contents('paid.png');
+
+$stamped = $engine->stamp($invoice, [
+    new StampAttr(image: $paid, page: '1', anchor: 'top-right', x: '-36pt', y: '36pt', width: '120pt', height: '48pt'),
+], new StampOptions(allowSigned: true));
+file_put_contents('invoice-paid.pdf', $stamped);
+```
+:::
 
 ## A stamp covers, it does not remove
 
@@ -185,6 +291,7 @@ It links to lpdf.io, except on a tagged PDF. A free Community key removes it, an
 What the engine refuses is the error each SDK throws for a render, with a message that says what to change and which stamp it is about:
 
 - the input is not a PDF, or a PDF that needs a password to open
+- a signed PDF, without `allowSigned`
 - a page the PDF doesn't have
 - an image that is not a PNG, or an interlaced PNG
 - a box with no `x` and `y` and no `anchor`, a stamp with no `page`, a `width` or `height` of 0

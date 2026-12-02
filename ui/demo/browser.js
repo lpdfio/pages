@@ -951,8 +951,6 @@ var FillRule = {
 var Pin = {
   Top: "top",
   Bottom: "bottom",
-  Left: "left",
-  Right: "right",
   Inset: "inset"
 };
 var BarcodeType = {
@@ -1009,6 +1007,8 @@ var ChartType = {
   Bar: "bar",
   Line: "line",
   Area: "area",
+  Pie: "pie",
+  Donut: "donut",
   Sparkline: "sparkline"
 };
 var ChartDirection = {
@@ -1052,7 +1052,7 @@ function secureRandomBytes(count) {
 }
 async function compileEngine(source) {
   if (source instanceof WebAssembly.Module) return source;
-  const from = source ?? new URL("lpdf_bg.wasm", import.meta.url);
+  const from = source ?? new URL("wasm/lpdf_bg.wasm", import.meta.url);
   if (typeof from === "string" || from instanceof URL || from instanceof Request) {
     return compileResponse(await fetch(from));
   }

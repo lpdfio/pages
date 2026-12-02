@@ -369,6 +369,7 @@ Paragraph or inline text.
 | Attribute    | Type    | Default   | Description |
 |--------------|---------|-----------|-------------|
 | `font`       | string  | inherit, else the document's `font`, or `Helvetica` | Font name |
+| `bold`       | boolean | `false`   | The bold face of a built-in font |
 | `font-size`  | token/length| inherit, else `m` (11pt) | Font size |
 | `color`      | color   | the nearest box's, else `#1a1a1a` | Text color. A text that sets none takes the color of the nearest box that sets one, else the `text` color: a color named `text` in `tokens` changes the default |
 | `align`      | string  | `left`    | `left` `center` `right` `justify`. Not inherited: on a box, `align` places the children |

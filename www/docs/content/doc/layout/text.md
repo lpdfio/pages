@@ -10,6 +10,7 @@ Text has one set of defaults wherever it is, in the flow and in a [layer](?p=doc
 |-------------|---------|---------|-------------|
 | `font-size` | token/length | inherit, else `m` (11pt) | `xs` `s` `m` `l` `xl` `xxl` or `14pt` |
 | `font`      | string  | inherit, else the document's `font`, or `Helvetica` | Font name declared in `assets` |
+| `bold`      | boolean | `false` | The bold face of a built-in font |
 | `color`     | color   | the nearest box's, else `#1a1a1a` | Text color: a [color](?p=xml/schema#colors), such as `#333333` or `cmyk(0, 0, 0, 80)`, or a named token. A text that sets none takes the color of the nearest box that sets one, else the `text` color: a color named `text` in `tokens` changes the default. See [Text color in a box](?p=doc/layout#text-color-in-a-box) |
 | `align`     | string  | `left`  | `left` `center` `right` `justify`. Not inherited: on a box, `align` places the children |
 | `width`     | token/length | —      | Constrain text block width |
@@ -53,7 +54,7 @@ Use `span` children to apply different styles within a single text block.
 | Span attribute | Description |
 |----------------|-------------|
 | `font`         | Font name |
-| `bold`         | `true` / `false`: the bold face of a built-in font |
+| `bold`         | `true`: the bold face of a built-in font |
 | `color`        | Text color |
 | `href`         | Makes the span a link: a URL, or `#id` to jump to the [bookmark](?p=doc/layout/bookmark) with that id |
 | `bookmark-ref` | Makes the span a cross-reference to the bookmark with that id: a link to it, whose words can print its page, `{bookmark-page}`, and its label, `{bookmark-label}`. See [Referring to a bookmark](?p=doc/layout/bookmark#referring-to-a-bookmark) |

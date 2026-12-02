@@ -12,7 +12,7 @@ A straight line between two points in a [layer](?p=doc/layer). All four coordina
 | `y2`           | signed length | —       | **Required.** End Y |
 | `stroke`       | color     | —       | Line color |
 | `stroke-width` | length        | —       | Line thickness |
-| `stroke-dash`  | string    | —       | Dash pattern: `"4 2"` (4pt dash, 2pt gap) |
+| `stroke-dash`  | lengths    | —       | Dash pattern: the lengths of the dashes and the gaps in turn, such as `"4pt 2pt"`, or plain numbers in points, `"4 2"` |
 | `line-cap`     | string    | `butt`  | `butt` `round` `square` |
 | `ocg` | string | — | `print` or `screen`: shown only in print, or only on screen. See [Print and screen content](?p=print-and-screen) |
 

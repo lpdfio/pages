@@ -22,7 +22,7 @@ A rectangle, a circle or an ellipse in the flow, for a status dot, a color swatc
 | `data-fill` | string | — | Dot-path: sets `fill` from the data. See [Attributes from data](?p=data/binding#attributes-from-data) |
 | `stroke`       | color     | —       | Stroke color |
 | `stroke-width` | length        | —       | Stroke width |
-| `stroke-dash`  | string    | —       | Dash pattern: `"4 3"` |
+| `stroke-dash`  | lengths    | —       | Dash pattern: the lengths of the dashes and the gaps in turn, such as `"4pt 2pt"`, or plain numbers in points, `"4 2"` |
 | `opacity`      | 0–1       | `1`     | How opaque the shape is |
 | `debug`        | boolean   | false   | Draw the box outline |
 | `ocg` | string | — | `print` or `screen`: shown only in print, or only on screen. See [Print and screen content](?p=print-and-screen) |

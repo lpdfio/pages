@@ -15,7 +15,7 @@ A filled or stroked rectangle in a [layer](?p=doc/layer).
 | `fill`         | color or `gradient:name` | — | Fill: a color, or a [gradient](?p=xml/schema#gradients) that spans the rectangle |
 | `stroke`       | color     | —       | Stroke color |
 | `stroke-width` | length        | —       | Stroke width |
-| `stroke-dash`  | string    | —       | Dash pattern: `"4 2"` |
+| `stroke-dash`  | lengths    | —       | Dash pattern: the lengths of the dashes and the gaps in turn, such as `"4pt 2pt"`, or plain numbers in points, `"4 2"` |
 | `shadow`       | string    | —       | A hard-edged shadow under the rectangle: `"x y color"`, with an optional opacity after the color. See [Shadow](?p=doc/layout#shadow) |
 | `ocg` | string | — | `print` or `screen`: shown only in print, or only on screen. See [Print and screen content](?p=print-and-screen) |
 

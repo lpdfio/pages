@@ -11,7 +11,7 @@ Draws an arbitrary shape in a [layer](?p=doc/layer) using SVG path data. Support
 | `stroke`       | color   | —          | Stroke color |
 | `fill-rule`    | string  | `nonzero`  | `nonzero` or `evenodd` |
 | `stroke-width` | length      | —          | Stroke width |
-| `stroke-dash`  | string  | —          | Dash pattern |
+| `stroke-dash`  | lengths  | —          | Dash pattern: the lengths of the dashes and the gaps in turn, such as `"4pt 2pt"`, or plain numbers in points, `"4 2"` |
 | `line-cap`     | string  | `butt`     | `butt` `round` `square` |
 | `ocg` | string | — | `print` or `screen`: shown only in print, or only on screen. See [Print and screen content](?p=print-and-screen) |
 
@@ -68,6 +68,10 @@ already has one: `M10 20L30 40h20v-10c5 0 10 5 10 10z` is the same path as
 
 A lowercase command takes its numbers relative to the point before it.
 Numbers after a command's own draw it again, without its letter.
+
+Each number is 1,000,000 at most, either side of zero, a relative one as
+it is written, whatever point it reaches. See
+[Layer, limits](?p=doc/layer#limits).
 
 An arc (`A` or `a`) is an error that names it: draw it with `C` curves. Path
 data that can't be read is an error that names the character where it

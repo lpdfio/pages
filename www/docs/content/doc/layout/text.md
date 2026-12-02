@@ -83,6 +83,10 @@ The strings and spans you give `text` in code are joined the same way, so the sp
 
 A line break and the indentation after it count as one space. A space at the start or end of the text is dropped, and so is one at the start of a span. One at the end of a span separates it from what follows.
 
+A no-break space is not such a space: it is kept wherever it is, at the
+edge of a span too, and joins the words on either side of it. See [Keeping
+words together](#keeping-words-together).
+
 ### Code in a line
 
 A `code-span` is a span for code: its words in Courier on a light tint. A block of code, which keeps its spaces and lines, is a [`code`](?p=doc/layout/code).
@@ -90,6 +94,32 @@ A `code-span` is a span for code: its words in Courier on a light tint. A block 
 ```xml
 <text>Run <code-span>cargo test</code-span> before you push.</text>
 ```
+
+## Keeping words together
+
+No line breaks at a no-break space, so the words on either side of one stay
+on one line: `10&#160;kg`, `p.&#160;12`. There are two: U+00A0, which XML
+writes as `&#160;` and [Markdown](?p=doc/markdown) as `&nbsp;` too, and the
+narrow U+202F, `&#8239;`, which French writes between the thousands of a
+number. Unlike other whitespace, a no-break space doesn't collapse: each one
+is drawn, with the font's glyph for it.
+
+```xml
+<column width="120pt" gap="xs">
+  <text>Net weight of the parcel: 10&#160;kg</text>
+  <text>Total due: 1&#8239;234,50&#160;€</text>
+</column>
+```
+
+A number formatted for French, as `Intl.NumberFormat('fr-FR', { style:
+'currency', currency: 'EUR' })` writes it, has both, so `1 234,50 €` stays
+whole, written in the text or bound with `data-value`. In a table, an `auto`
+column is at least as wide as such an amount.
+
+A font with no glyph for a no-break space draws it as its space, so it always
+prints, and [PDF/A](?p=pdfa), [PDF/UA](?p=pdfua) and [PDF/X](?p=pdfx) don't
+refuse it as a missing glyph. Helvetica, Times and Courier have none for
+U+202F, and draw it as their space.
 
 ## Footnotes
 

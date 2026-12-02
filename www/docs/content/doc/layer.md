@@ -150,7 +150,7 @@ too. A rotation's angle has no limit, and the text attributes of a
 `text-at`, such as `font-size`, are read as a `text`'s are.
 
 A number past it is an error that names the element and the number:
-`<rect> at line 3: x '2000000' is past the limit of 1,000,000pt a layer takes, either side of zero`.
+`<rect> at line 3, col 5: x '2000000' is past the limit of 1,000,000pt a layer takes, either side of zero`.
 
 ## Data in a layer
 

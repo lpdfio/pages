@@ -102,7 +102,7 @@ A document built in code asks for PDF/UA in its `output` and gives its language 
 Lpdf writes what PDF/UA needs and repairs nothing of the document's own. Each of these stops the render with an error that says what to change:
 
 - no `title` on `meta`: a reader shows it in place of the file name
-- no `lang` on `meta`, or one that is not a language tag
+- no `lang` on `meta`
 - an `img`, a `barcode` or a `chart` of the layout without `alt`, but in a header or a footer: the error names the image by its name and the barcode by its data
 - a first heading that is not an `h1`, or a heading that skips a level going down
 - text in a built-in font, such as the default Helvetica, which is not embedded: declare a font in `assets` and set it with `font` on the document or the text. The error names the text

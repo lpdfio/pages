@@ -157,7 +157,7 @@ The image keeps its proportions: it is never distorted and never cut. It fills t
 
 Sharpness comes from the pixels you send. A signature pad exported at 2× or 3× gives enough; upscaling a small PNG before sending it blurs it as `fill` does.
 
-A PNG with transparency keeps it, so a seal or a signature shows the page through. Every color type and bit depth of PNG is read, black-and-white scans at 1 bit included; an interlaced PNG is an error. Other image formats are not taken: convert a JPEG to PNG first.
+A PNG with transparency keeps it, so a seal or a signature shows the page through: an alpha channel, the transparent entries of a palette, and the one transparent color a gray or RGB PNG can name, which a PNG optimizer often writes for a logo whose pixels are either opaque or clear. Every color type and bit depth of PNG is read, black-and-white scans at 1 bit included; an interlaced PNG is an error. Other image formats are not taken: convert a JPEG to PNG first.
 
 ## What stays as it was
 
@@ -165,7 +165,7 @@ The output is the input, byte for byte, with an incremental update after it, whi
 
 - **An owner password** stays, with its permissions: the stamp writes its update under the file's own encryption. A PDF that needs a password to open is an error, since the stamp can't read it.
 - **A digital signature** made before the stamp stays valid for the revision it signed, and Acrobat lists the stamp among the changes made after signing. A certified document whose certification allows no changes shows that certification as broken. A digital signature applied after the stamp covers it.
-- **PDF/A.** A PDF/A file of part 1, 2 or 3 stays PDF/A: the images are drawn in sRGB, at 8 bits, and a page with transparency gets the color space PDF/A asks for. PDF/A-1 allows no transparency, so a PNG with transparency on a PDF/A-1 file is an error: give it a PNG without an alpha channel, flattened onto white.
+- **PDF/A.** A PDF/A file of part 1, 2 or 3 stays PDF/A: the images are drawn in sRGB, at 8 bits, and a page with transparency gets the color space PDF/A asks for. PDF/A-1 allows no transparency, so a PNG with transparency on a PDF/A-1 file is an error: give it a PNG without transparency, flattened onto white.
 - **Tagged PDFs.** Each image is drawn as an artifact, which a screen reader skips, so a [PDF/UA](?p=pdfua) file stays PDF/UA.
 
 ## A stamp covers, it does not remove

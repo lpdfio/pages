@@ -562,9 +562,17 @@ A chart drawn from numbers, written like a table: `series` are its columns, each
 | `font`, `font-size`, `color` | | the text's around it | The chart's text, and the color of its zero line, or a sparkline's line. A sparkline, which has no text, takes `color` alone |
 | `alt`            | string       | —       | What the chart shows, for a [tagged document](?p=pdfua). Required with `pdfua` on each chart outside a header or a footer |
 
-A `series` takes `label` and `color`, a `category` takes `label` and `color`, and a `value` holds a plain number, or nothing for no value. A pie, a donut and a sparkline take no `series`. A category's `label` goes on every kind but a sparkline, and its `color` on a pie, a donut and a bar chart of one series. `series` and `category` take `data-label` and `data-color`, and `value` takes `data-value`. All three take `data-source`, `data-if` and `data-if-not`.
+A `series` takes `label` and `color`, a `category` takes `label` and
+`color`, and a `value` holds a plain number, or nothing for no value. A pie,
+a donut and a sparkline take no `series`. A category's `label` goes on every
+kind but a sparkline, and its `color` on a pie, a donut and a bar chart of
+one series. `series` and `category` take `data-label` and `data-color`, and
+`value` takes `data-value`. All three take `data-source`, `data-if` and
+`data-if-not`.
 
-An attribute on a kind of chart that doesn't use it is an error that names it and the kind. See [Which kind takes which](?p=doc/layout/chart#which-kind-takes-which).
+An attribute on a kind of chart that doesn't use it is an error that names
+it and the kind. See [Which kind takes
+which](?p=doc/layout/chart#which-kind-takes-which).
 
 ### `link`
 

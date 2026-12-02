@@ -373,7 +373,7 @@
     </xs:restriction>
   </xs:simpleType>
 
-  <!-- cross-axis alignment (a column also supports stretch) -->
+  <!-- cross-axis alignment of a column and a row -->
   <xs:simpleType name="BoxAlign">
     <xs:annotation>
       <xs:documentation>The values of the `align` attribute of a column and a row: how the children sit across the box.</xs:documentation>
@@ -584,8 +584,6 @@
     </xs:restriction>
   </xs:simpleType>
 
-  <!-- Pin positions for layout regions: top, bottom and inset are implemented;
-       left/right schema-valid but implementation deferred. -->
   <xs:simpleType name="Pin">
     <xs:annotation>
       <xs:documentation>The values of the `pin` attribute of a region.</xs:documentation>
@@ -593,8 +591,6 @@
     <xs:restriction base="xs:string">
       <xs:enumeration value="top"/>
       <xs:enumeration value="bottom"/>
-      <xs:enumeration value="left"/>
-      <xs:enumeration value="right"/>
       <xs:enumeration value="inset"/>
     </xs:restriction>
   </xs:simpleType>
@@ -819,16 +815,14 @@
        Shared attribute groups
   ============================================================ -->
 
-  <!-- Data-binding attrs valid on any layout element.
-       data-value  : dot-path to a scalar; replaces the element's text content.
+  <!-- Data binding on every element of the layout. An element takes the data attributes its declaration lists, and
+       any other name that starts with data- is refused.
        data-source : dot-path to an array; repeats this element once per item.
        data-if     : dot-path to a value; element is rendered only when truthy.
        data-if-not : dot-path to a value; element is rendered only when falsy. -->
   <xs:attributeGroup name="DataBindingAttrs">
-    <xs:attribute name="data-value"  type="xs:string"/>
     <xs:attribute name="data-source" type="xs:string"/>
-    <xs:attribute name="data-if"     type="xs:string"/>
-    <xs:attribute name="data-if-not" type="xs:string"/>
+    <xs:attributeGroup ref="DataConditionAttrs"/>
   </xs:attributeGroup>
 
   <!-- Data binding for a layer and the elements in it: a value, or whether they are drawn. They read single
@@ -837,8 +831,14 @@
     <xs:attribute name="data-if"     type="xs:string"/>
     <xs:attribute name="data-if-not" type="xs:string"/>
   </xs:attributeGroup>
-  <xs:attributeGroup name="DataValueAttrs">
+
+  <!-- data-value : dot-path to a scalar; replaces what the element shows: the words of a text, a code or a text-at,
+       the data of a barcode or a barcode-at, or the number of a chart's value. A field takes it too. -->
+  <xs:attributeGroup name="DataValueAttr">
     <xs:attribute name="data-value"  type="xs:string"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="DataValueAttrs">
+    <xs:attributeGroup ref="DataValueAttr"/>
     <xs:attributeGroup ref="DataConditionAttrs"/>
   </xs:attributeGroup>
 
@@ -1720,7 +1720,7 @@
       </xs:attribute>
       <xs:attribute name="pdfa" type="PdfALevel">
         <xs:annotation>
-          <xs:documentation>Writes the PDF as PDF/A, for archives, courts, public bodies and banks: 2b, or 2u when its text must also be searchable, or 2a when it must also be tagged, and 3a, 3b or 3u to carry attachments of any kind. The file carries its fonts, the sRGB color profile and its metadata, and the render needs created_on, the date the file carries. What PDF/A cannot hold is an error that says what to change: text in a built-in font such as the default Helvetica (declare a font in assets), a font whose license forbids embedding, a character the font has no glyph for, a CMYK color, a form field, the digits of a barcode, encrypt, and attachments in 2a, 2b or 2u. Level a, 2a or 3a, tags the file as pdfua does, with what each text, heading, table, list, link and image is, but runs none of PDF/UA's checks: a level-a file may have no title and no lang, and an img or a barcode without alt is decoration. Write pdfua="1" beside it for a file a screen reader can use, which asks for those too. In level a, a lang that is not a language tag is an error, and so is a character of Unicode's private use area, such as an icon font's symbols, since level a gives each such character words of its own, which the engine does not write. With 3a, 3b or 3u, an attachment named factur-x.xml, or xrechnung.xml for the XRECHNUNG profile, makes the file a Factur-X or ZUGFeRD e-invoice: the engine reads the profile from BT-24 of that XML and names the invoice in the file's metadata. The XML is attached as given, and its content is not checked: check it with the Factur-X package's XSD and Schematron or a checker such as the Mustang CLI. A file named so in a document without 3a, 3b or 3u is an error, and so are factur-x.xml and xrechnung.xml together.</xs:documentation>
+          <xs:documentation>Writes the PDF as PDF/A, for archives, courts, public bodies and banks: 2b, or 2u when its text must also be searchable, or 2a when it must also be tagged, and 3a, 3b or 3u to carry attachments of any kind. The file carries its fonts, the sRGB color profile and its metadata, and the render needs created_on, the date the file carries. What PDF/A cannot hold is an error that says what to change: text in a built-in font such as the default Helvetica (declare a font in assets), a font whose license forbids embedding, a character the font has no glyph for, a CMYK color, a form field in a built-in font, a push button, the digits of a barcode, encrypt, and attachments in 2a, 2b or 2u. Level a, 2a or 3a, tags the file as pdfua does, with what each text, heading, table, list, link and image is, but runs none of PDF/UA's checks: a level-a file may have no title and no lang, and an img or a barcode without alt is decoration. Write pdfua="1" beside it for a file a screen reader can use, which asks for those too. In level a, a lang that is not a language tag is an error, and so is a character of Unicode's private use area, such as an icon font's symbols, since level a gives each such character words of its own, which the engine does not write. With 3a, 3b or 3u, an attachment named factur-x.xml, or xrechnung.xml for the XRECHNUNG profile, makes the file a Factur-X or ZUGFeRD e-invoice: the engine reads the profile from BT-24 of that XML and names the invoice in the file's metadata. The XML is attached as given, and its content is not checked: check it with the Factur-X package's XSD and Schematron or a checker such as the Mustang CLI. A file named so in a document without 3a, 3b or 3u is an error, and so are factur-x.xml and xrechnung.xml together.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
       <xs:attribute name="pdfua" type="PdfUaPart">
@@ -1809,8 +1809,6 @@
         <xs:group ref="LayoutContent"/>
         <!-- Pinned region: reserves a slot at the specified edge of the content area, or a block
              inside the section's columns (pin="inset").
-             pin="top|bottom|inset" implemented.
-             pin="left|right" schema-valid but deferred (requires w attribute).
              Only valid as a direct child of <layout>, not inside containers. Several regions on one
              edge stack in the order they are written. -->
         <xs:element name="region">
@@ -1823,7 +1821,7 @@
             </xs:sequence>
             <xs:attribute name="pin"   type="Pin" use="required">
               <xs:annotation>
-                <xs:documentation>Which edge the region sticks to. top and bottom work. left and right pass validation but are not implemented yet. inset places the region inside the columns, where top, height, col and colspan say.</xs:documentation>
+                <xs:documentation>Which edge the region sticks to: top or bottom. inset places the region inside the columns, where top, height, col and colspan say.</xs:documentation>
               </xs:annotation>
             </xs:attribute>
             <xs:attribute name="page"  type="PageScope">
@@ -1831,8 +1829,6 @@
                 <xs:documentation>Which pages show the region: each, first, last, odd, even, or a range such as 2-last. odd and even follow the number printed on the page, so in a section that starts on page 4 even shows on its first page. first, last and ranges count the section's own pages, whatever their numbers. Defaults to each. An inset on last goes on the last page of the flow filled without it; if it then pushes text on to a new page, it stays where it is, one page before the end.</xs:documentation>
               </xs:annotation>
             </xs:attribute>
-            <!-- w is for pin="left|right", which are not implemented; it is read and not used -->
-            <xs:attribute name="w"     type="PtValue"/>
             <xs:attribute name="debug" type="Boolean"/>
             <xs:attribute name="col">
               <xs:annotation>
@@ -2143,7 +2139,7 @@
        matches only one particle (XSD 1.0's unique particle attribution). -->
   <xs:element name="section">
     <xs:annotation>
-      <xs:documentation>A run of pages with its own settings, which override the document's. Each section paginates on its own, and its pages count on from the section before unless it sets page-start. A bookmark as its first child marks its first page. It holds layers and at most one layout or one markdown, painted in the order they are written: layers before the layout paint under it, and layers after it paint over it. A section with neither is one page. Its title is accepted but not used: the outline takes its entries from bookmarks.</xs:documentation>
+      <xs:documentation>A run of pages with its own settings, which override the document's. Each section paginates on its own, and its pages count on from the section before unless it sets page-start. A bookmark as its first child marks its first page. It holds layers and at most one layout or one markdown, painted in the order they are written: layers before the layout paint under it, and layers after it paint over it. A section with neither is one page.</xs:documentation>
     </xs:annotation>
     <xs:complexType>
       <xs:sequence>
@@ -2170,7 +2166,6 @@
           <xs:documentation>Draws the lines of a ruling of the tokens on every page of the section, under its layers and its layout, and over its background: the name of a ruling in rulings. A name the tokens don't declare is an error that lists the ones they do. Without it the section has no lines.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
-      <xs:attribute name="title"       type="xs:string"/>
       <xs:attribute name="debug"       type="Boolean"/>
       <xs:attribute name="type"        type="SectionType">
         <xs:annotation>
@@ -2407,6 +2402,7 @@
         <xs:element ref="span"/>
       </xs:choice>
       <xs:attributeGroup ref="FrameBoxAttrs"/>
+      <xs:attributeGroup ref="DataValueAttr"/>
       <xs:attributeGroup ref="WidthAttr"/>
       <xs:attribute name="tab-size">
         <xs:annotation>
@@ -2503,7 +2499,6 @@
       <xs:attribute name="color"     type="Color"/>
       <xs:attribute name="thickness" type="TokenScaleOrPt"/>
       <xs:attributeGroup ref="WidthAttr"/>
-      <xs:attribute name="debug"     type="Boolean"/>
       <xs:attributeGroup ref="DataBindingAttrs"/>
       <xs:attributeGroup ref="DataColorAttr"/>
       <xs:attributeGroup ref="OcgAttr"/>
@@ -2570,15 +2565,11 @@
       </xs:attribute>
       <xs:attribute name="height"     type="TokenScaleOrPt"/>
       <xs:attributeGroup ref="WidthAttr"/>
-      <xs:attribute name="font"       type="xs:string"/>
-      <xs:attribute name="font-size"  type="TokenScaleOrPt"/>
-      <xs:attribute name="gap"        type="TokenScaleOrPt"/>
       <xs:attribute name="padding"    type="SpacingOrToken"/>
       <xs:attribute name="background" type="Color"/>
       <xs:attribute name="border"     type="BorderValue"/>
       <xs:attribute name="radius"     type="TokenScaleOrPt"/>
       <xs:attribute name="paginate"   type="Paginate"/>
-      <xs:attribute name="debug"      type="Boolean"/>
       <xs:attributeGroup ref="DataBindingAttrs"/>
       <xs:attributeGroup ref="OcgAttr"/>
     </xs:complexType>
@@ -2604,6 +2595,7 @@
       </xs:attribute>
       <xs:attribute name="paginate"   type="Paginate"/>
       <xs:attribute name="debug"      type="Boolean"/>
+      <xs:attributeGroup ref="DataValueAttr"/>
       <xs:attributeGroup ref="DataBindingAttrs"/>
       <xs:attributeGroup ref="OcgAttr"/>
     </xs:complexType>
@@ -2648,6 +2640,7 @@
                 <xs:complexType>
                   <xs:simpleContent>
                     <xs:extension base="ChartValueText">
+                      <xs:attributeGroup ref="DataValueAttr"/>
                       <xs:attributeGroup ref="DataBindingAttrs"/>
                     </xs:extension>
                   </xs:simpleContent>
@@ -2656,12 +2649,12 @@
             </xs:sequence>
             <xs:attribute name="label" type="xs:string">
               <xs:annotation>
-                <xs:documentation>The category's label, under its bars or its point, or beside the bars with direction="horizontal", or in the legend of a pie or a donut, before the slice's share.</xs:documentation>
+                <xs:documentation>The category's label, under its bars or its point, or beside the bars with direction="horizontal", or in the legend of a pie or a donut, before the slice's share. Refused in a sparkline, which writes no label.</xs:documentation>
               </xs:annotation>
             </xs:attribute>
             <xs:attribute name="color" type="Color">
               <xs:annotation>
-                <xs:documentation>The color of the category's bar, in a bar chart of one series, where the series' color is the default, or of its slice in a pie or a donut, where the default is the next color of the palette.</xs:documentation>
+                <xs:documentation>The color of the category's bar, in a bar chart of one series, where the series' color is the default, or of its slice in a pie or a donut, where the default is the next color of the palette. Refused on any other kind, and in a bar chart of two series or more, whose bars take the colors of their series.</xs:documentation>
               </xs:annotation>
             </xs:attribute>
             <xs:attributeGroup ref="DataBindingAttrs"/>
@@ -2693,67 +2686,67 @@
       </xs:attribute>
       <xs:attribute name="prefix" type="xs:string">
         <xs:annotation>
-          <xs:documentation>Written before every number of the chart, the steps and the value labels: $ writes $41,200.</xs:documentation>
+          <xs:documentation>Written before every number of the chart, the steps and the value labels: $ writes $41,200. Bars, lines and areas only: refused on any other kind.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
       <xs:attribute name="suffix" type="xs:string">
         <xs:annotation>
-          <xs:documentation>Written after every number of the chart: % writes 12%, and " ms" writes 12 ms. With values in thousands, suffix="k" writes $412k.</xs:documentation>
+          <xs:documentation>Written after every number of the chart: % writes 12%, and " ms" writes 12 ms. With values in thousands, suffix="k" writes $412k. Bars, lines and areas only: refused on any other kind.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
       <xs:attribute name="decimals" type="ChartDecimals">
         <xs:annotation>
-          <xs:documentation>The decimals of the value labels, 0 to 6, and of the shares in the legend of a pie or a donut, which are whole percents unless it says otherwise. Left out, a value is written with the decimals it has. The steps of the axis take the decimals their size needs.</xs:documentation>
+          <xs:documentation>The decimals of the value labels, 0 to 6, and of the shares in the legend of a pie or a donut, which are whole percents unless it says otherwise. Left out, a value is written with the decimals it has. The steps of the axis take the decimals their size needs. Refused on a sparkline, which writes no number.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
       <xs:attribute name="min" type="xs:decimal">
         <xs:annotation>
-          <xs:documentation>A number the value axis reaches down to at least, which takes it below zero: min="-50". It only widens the axis: a value below it still fits. On a line, whose axis fits its values, min="0" brings the axis down to zero. A sparkline reaches it too, though it draws no axis.</xs:documentation>
+          <xs:documentation>A number the value axis reaches down to at least, which takes it below zero: min="-50". It only widens the axis: a value below it still fits. On a line, whose axis fits its values, min="0" brings the axis down to zero. A sparkline reaches it too, though it draws no axis. Refused on a pie or a donut, whose slices are shares of a whole.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
       <xs:attribute name="max" type="xs:decimal">
         <xs:annotation>
-          <xs:documentation>A number the value axis reaches at least: max="100" for percentages, or the same max on charts meant to be compared side by side, such as the sparklines of a table. It only widens the axis: a value above it still fits.</xs:documentation>
+          <xs:documentation>A number the value axis reaches at least: max="100" for percentages, or the same max on charts meant to be compared side by side, such as the sparklines of a table. It only widens the axis: a value above it still fits. Refused on a pie or a donut, whose slices are shares of a whole.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
       <xs:attribute name="thousands-mark" type="ChartThousandsMark">
         <xs:annotation>
-          <xs:documentation>The character between the groups of three digits of a number, or empty for none. Default ,: with decimal-mark="," and thousands-mark=".", 1234.5 is written 1.234,5; with a space, 1 234,5.</xs:documentation>
+          <xs:documentation>The character between the groups of three digits of a number, or empty for none. Default ,: with decimal-mark="," and thousands-mark=".", 1234.5 is written 1.234,5; with a space, 1 234,5. Bars, lines and areas only: refused on any other kind, as a share of a pie or a donut is 100 at most.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
       <xs:attribute name="decimal-mark" type="ChartDecimalMark">
         <xs:annotation>
-          <xs:documentation>The character before the decimals of a number. Default ., and it can't be the thousands-mark.</xs:documentation>
+          <xs:documentation>The character before the decimals of a number. Default ., and on a bar, a line or an area chart it can't be the thousands-mark. Refused on a sparkline, which writes no number.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
       <xs:attribute name="gap" type="TokenScaleOrPt">
         <xs:annotation>
-          <xs:documentation>The space between the plot and the axis labels, and between them and the legend. Default s, from the space row of the tokens.</xs:documentation>
+          <xs:documentation>The space between the plot and the axis labels, and between them and the legend. Default s, from the space row of the tokens. Refused on a sparkline, which has neither.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
       <xs:attribute name="bar-gap" type="TokenScaleOrPt">
         <xs:annotation>
-          <xs:documentation>The space between the bars of one category, side by side. Default a tenth of a bar.</xs:documentation>
+          <xs:documentation>The space between the bars of one category, side by side. Default a tenth of a bar. Bars only: refused on any other kind.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
       <xs:attribute name="category-gap" type="TokenScaleOrPt">
         <xs:annotation>
-          <xs:documentation>The space between categories. Default a quarter of the room of a category. The bars take the room the two gaps leave.</xs:documentation>
+          <xs:documentation>The space between categories. Default a quarter of the room of a category. The bars take the room the two gaps leave. Bars only: refused on any other kind.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
       <xs:attribute name="legend" type="ChartLegend">
         <xs:annotation>
-          <xs:documentation>Where the legend goes, which lists each series with its label and its color, or each slice of a pie or a donut with its label, its color and its share of the whole, 22%: bottom, top, right, or none. Default bottom with two series or more, and none with one; right for a pie or a donut.</xs:documentation>
+          <xs:documentation>Where the legend goes, which lists each series with its label and its color, or each slice of a pie or a donut with its label, its color and its share of the whole, 22%: bottom, top, right, or none. Default bottom with two series or more, and none with one; right for a pie or a donut. Refused on a sparkline, which has none.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
       <xs:attribute name="value-labels" type="Boolean">
         <xs:annotation>
-          <xs:documentation>Writes each value at the end of its bar or over its point. A point lower than the points beside it has its value under it, where its line doesn't run. The total of a stack goes at the end of the stack or over its top. Default false. A sparkline writes none.</xs:documentation>
+          <xs:documentation>Writes each value at the end of its bar or over its point. A point lower than the points beside it has its value under it, where its line doesn't run. The total of a stack goes at the end of the stack or over its top. Default false. Bars, lines and areas only: refused on any other kind.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
       <xs:attribute name="stroke-width" type="PtValue">
         <xs:annotation>
-          <xs:documentation>The width of every line of a line, an area or a sparkline chart, a length such as 2pt: 1.5pt by default, and 1pt for a sparkline. 0 draws no line, so an area is its fill alone. Every line takes the same width: which line is the current one and which the comparison is told by the series' color.</xs:documentation>
+          <xs:documentation>The width of every line of a line, an area or a sparkline chart, a length such as 2pt: 1.5pt by default, and 1pt for a sparkline. 0 draws no line, so an area is its fill alone. Every line takes the same width: which line is the current one and which the comparison is told by the series' color. Lines, areas and sparklines only: refused on any other kind.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
       <xs:attribute name="hole" type="ChartHole">
@@ -2766,8 +2759,16 @@
           <xs:documentation>A text in the middle of a donut's hole, as it should read: a total, $11,100, or a share, 72%. The engine adds nothing up. Too wide for the hole, it wraps at spaces, and what still doesn't fit ends in an ellipsis. Donuts only: refused on any other kind.</xs:documentation>
         </xs:annotation>
       </xs:attribute>
-      <xs:attribute name="font"       type="xs:string"/>
-      <xs:attribute name="font-size"  type="TokenScaleOrPt"/>
+      <xs:attribute name="font"       type="xs:string">
+        <xs:annotation>
+          <xs:documentation>The font of the chart's text, its labels, steps and legend. Default the font of the text around it. Refused on a sparkline, which has no text.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="font-size"  type="TokenScaleOrPt">
+        <xs:annotation>
+          <xs:documentation>The size of the chart's text, a length or a name from the text-size row of the tokens. Default the size of the text around it. Refused on a sparkline, which has no text.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
       <xs:attribute name="color"      type="Color">
         <xs:annotation>
           <xs:documentation>The color of the chart's text, its labels, steps and legend, and of its zero line. Default the color of the text around it. A sparkline, which has no text, draws its line in it, and without it in the first color of the palette.</xs:documentation>
@@ -2883,6 +2884,7 @@
       </xs:attribute>
       <xs:attribute name="paginate"  type="Paginate"/>
       <xs:attribute name="debug"     type="Boolean"/>
+      <xs:attributeGroup ref="DataValueAttr"/>
       <xs:attributeGroup ref="DataBindingAttrs"/>
       <xs:attributeGroup ref="OcgAttr"/>
     </xs:complexType>
@@ -3028,7 +3030,7 @@
       <xs:attribute name="height"     type="TokenScaleOrPt"/>
       <xs:attribute name="background" type="Color"/>
       <xs:attribute name="border"     type="BorderValue"/>
-      <xs:attribute name="debug"      type="Boolean"/>
+      <xs:attributeGroup ref="DataValueAttr"/>
       <xs:attributeGroup ref="DataBindingAttrs"/>
       <xs:attributeGroup ref="OcgAttr"/>
     </xs:complexType>

@@ -546,23 +546,33 @@ A chart drawn from numbers, written like a table: `series` are its columns, each
 | `width`          | token/length | `fill`  | Width of the whole chart |
 | `direction`      | string       | `vertical` | `vertical` `horizontal`. Bars only |
 | `stacked`        | boolean      | false   | Stacks the bars of a category, or the areas of the series. Bars and areas only |
-| `prefix`, `suffix` | string     | —       | Written around every number of the chart |
-| `decimals`       | 0–6          | as written | The decimals of the value labels, and of the shares of a pie or a donut |
-| `min`, `max`     | number       | —       | A number the value axis reaches at least; they only widen it |
-| `thousands-mark` | string       | `,`     | One character between the groups of three digits, or empty for none |
-| `decimal-mark`   | string       | `.`     | One character before the decimals |
-| `gap`            | token/length | `s`     | The space between the plot and its step labels, its category labels and its legend |
+| `prefix`, `suffix` | string     | —       | Written around every number of the chart. Bars, lines and areas only |
+| `decimals`       | 0–6          | as written | The decimals of the value labels, and of the shares of a pie or a donut. Not on a sparkline |
+| `min`, `max`     | number       | —       | A number the value axis reaches at least; they only widen it. Not on a pie or a donut |
+| `thousands-mark` | string       | `,`     | One character between the groups of three digits, or empty for none. Bars, lines and areas only |
+| `decimal-mark`   | string       | `.`     | One character before the decimals. Not on a sparkline |
+| `gap`            | token/length | `s`     | The space between the plot and its step labels, its category labels and its legend. Not on a sparkline |
 | `bar-gap`        | token/length | a tenth of a bar | The space between the bars of one category. Bars only |
 | `category-gap`   | token/length | a quarter of a category | The space between categories. Bars only |
-| `legend`         | string       | `bottom` with two series, `none` with one, `right` for a pie or a donut | `bottom` `top` `right` `none` |
-| `value-labels`   | boolean      | false   | Writes each value at the end of its bar or over its point, or under it at a low point |
-| `stroke-width`   | length       | `1.5pt`, `1pt` for a sparkline | The width of every line of a line, an area or a sparkline |
+| `legend`         | string       | `bottom` with two series, `none` with one, `right` for a pie or a donut | `bottom` `top` `right` `none`. Not on a sparkline |
+| `value-labels`   | boolean      | false   | Writes each value at the end of its bar or over its point, or under it at a low point. Bars, lines and areas only |
+| `stroke-width`   | length       | `1.5pt`, `1pt` for a sparkline | The width of every line of a line, an area or a sparkline. Lines, areas and sparklines only |
 | `hole`           | `0.1`–`0.9`  | `0.6`   | A donut's hole, as a share of its size. Donuts only |
 | `hole-text`      | string       | —       | A text in the middle of a donut's hole. Donuts only. `data-hole-text` reads it from the data |
-| `font`, `font-size`, `color` | | the text's around it | The chart's text, and the color of its zero line, or a sparkline's line |
+| `font`, `font-size`, `color` | | the text's around it | The chart's text, and the color of its zero line, or a sparkline's line. A sparkline, which has no text, takes `color` alone |
 | `alt`            | string       | —       | What the chart shows, for a [tagged document](?p=pdfua). Required with `pdfua` on each chart outside a header or a footer |
 
-A `series` takes `label` and `color`, a `category` takes `label` and `color`, and a `value` holds a plain number, or nothing for no value. A pie, a donut and a sparkline take no `series`. `series` and `category` take `data-label` and `data-color`, and `value` takes `data-value`. All three take `data-source`, `data-if` and `data-if-not`.
+A `series` takes `label` and `color`, a `category` takes `label` and
+`color`, and a `value` holds a plain number, or nothing for no value. A pie,
+a donut and a sparkline take no `series`. A category's `label` goes on every
+kind but a sparkline, and its `color` on a pie, a donut and a bar chart of
+one series. `series` and `category` take `data-label` and `data-color`, and
+`value` takes `data-value`. All three take `data-source`, `data-if` and
+`data-if-not`.
+
+An attribute on a kind of chart that doesn't use it is an error that names
+it and the kind. See [Which kind takes
+which](?p=doc/layout/chart#which-kind-takes-which).
 
 ### `link`
 

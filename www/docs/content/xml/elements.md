@@ -469,7 +469,7 @@ A rectangle, a circle or an ellipse in the flow, for a status dot, a color swatc
 | `fill`         | color or `gradient:name` | — | Fill: a color, or a [gradient](?p=xml/schema#gradients) that spans the shape |
 | `stroke`       | color     | —       | Stroke color |
 | `stroke-width` | length        | —       | Stroke width |
-| `stroke-dash`  | string    | —       | Dash pattern: `"4 3"` |
+| `stroke-dash`  | lengths    | —       | Dash pattern: the lengths of the dashes and the gaps in turn, such as `"4pt 2pt"`, or plain numbers in points, `"4 2"` |
 | `opacity`      | 0–1       | `1`     | How opaque the shape is |
 | `debug`        | boolean   | false   | Draw the box outline |
 | `ocg` | string | — | `print` or `screen`: shown only in print, or only on screen. See [Print and screen content](?p=print-and-screen) |
@@ -675,7 +675,7 @@ A layer cannot contain another layer.
 | `fill`         | color or `gradient:name` | — | Fill: a color, or a [gradient](?p=xml/schema#gradients) that spans the rectangle |
 | `stroke`       | color     | —       | Border color |
 | `stroke-width` | length        | `1pt`   | Border width |
-| `stroke-dash`  | string    | —       | Dash pattern: `"4 2"` |
+| `stroke-dash`  | lengths    | —       | Dash pattern: the lengths of the dashes and the gaps in turn, such as `"4pt 2pt"`, or plain numbers in points, `"4 2"` |
 | `radius`       | length        | —       | Corner radius |
 | `shadow`       | string    | —       | A hard-edged shadow under the shape: `"x y color"`, with an optional opacity after the color. See [Shadow](?p=doc/layout#shadow) |
 | `ocg` | string | — | `print` or `screen`: shown only in print, or only on screen. See [Print and screen content](?p=print-and-screen) |
@@ -691,7 +691,7 @@ A layer cannot contain another layer.
 | `fill`         | color or `gradient:name` | — | Fill: a color, or a [gradient](?p=xml/schema#gradients) that spans the circle's box |
 | `stroke`       | color     | —       | Border color |
 | `stroke-width` | length        | `1pt`   | Border width |
-| `stroke-dash`  | string    | —       | Dash pattern |
+| `stroke-dash`  | lengths    | —       | Dash pattern: the lengths of the dashes and the gaps in turn, such as `"4pt 2pt"`, or plain numbers in points, `"4 2"` |
 | `shadow`       | string    | —       | A hard-edged shadow under the shape: `"x y color"`, with an optional opacity after the color |
 | `ocg` | string | — | `print` or `screen`: shown only in print, or only on screen. See [Print and screen content](?p=print-and-screen) |
 
@@ -714,7 +714,7 @@ Takes the same attributes as `circle`, with `rx` and `ry` in place of `r`. Its b
 | `y2`           | signed length | —         | **Required.** End Y |
 | `stroke`       | color     | `#000000` | Line color |
 | `stroke-width` | length        | `1pt`     | Line thickness |
-| `stroke-dash`  | string    | —         | Dash pattern: `"4 2"` |
+| `stroke-dash`  | lengths    | —         | Dash pattern: the lengths of the dashes and the gaps in turn, such as `"4pt 2pt"`, or plain numbers in points, `"4 2"` |
 | `line-cap`     | string    | `butt`    | `butt` `round` `square` |
 | `ocg` | string | — | `print` or `screen`: shown only in print, or only on screen. See [Print and screen content](?p=print-and-screen) |
 
@@ -727,7 +727,7 @@ Takes the same attributes as `circle`, with `rx` and `ry` in place of `r`. Its b
 | `stroke`       | color   | —         | Stroke color |
 | `fill-rule`    | string  | `nonzero` | `nonzero` `evenodd` |
 | `stroke-width` | length      | `1pt`     | Stroke width |
-| `stroke-dash`  | string  | —         | Dash pattern |
+| `stroke-dash`  | lengths  | —         | Dash pattern: the lengths of the dashes and the gaps in turn, such as `"4pt 2pt"`, or plain numbers in points, `"4 2"` |
 | `line-cap`     | string  | `butt`    | `butt` `round` `square` |
 | `ocg` | string | — | `print` or `screen`: shown only in print, or only on screen. See [Print and screen content](?p=print-and-screen) |
 

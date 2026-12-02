@@ -11,7 +11,7 @@ Draws an arbitrary shape in a [layer](?p=doc/layer) using SVG path data. Support
 | `stroke`       | color   | —          | Stroke color |
 | `fill-rule`    | string  | `nonzero`  | `nonzero` or `evenodd` |
 | `stroke-width` | length      | —          | Stroke width |
-| `stroke-dash`  | string  | —          | Dash pattern |
+| `stroke-dash`  | lengths  | —          | Dash pattern: the lengths of the dashes and the gaps in turn, such as `"4pt 2pt"`, or plain numbers in points, `"4 2"` |
 | `line-cap`     | string  | `butt`     | `butt` `round` `square` |
 | `ocg` | string | — | `print` or `screen`: shown only in print, or only on screen. See [Print and screen content](?p=print-and-screen) |
 

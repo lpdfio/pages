@@ -53,6 +53,7 @@ Use `span` children to apply different styles within a single text block.
 | Span attribute | Description |
 |----------------|-------------|
 | `font`         | Font name |
+| `bold`         | `true` / `false`: the bold face of a built-in font |
 | `color`        | Text color |
 | `href`         | Makes the span a link: a URL, or `#id` to jump to the [bookmark](?p=doc/layout/bookmark) with that id |
 | `bookmark-ref` | Makes the span a cross-reference to the bookmark with that id: a link to it, whose words can print its page, `{bookmark-page}`, and its label, `{bookmark-label}`. See [Referring to a bookmark](?p=doc/layout/bookmark#referring-to-a-bookmark) |
@@ -92,6 +93,10 @@ A `code-span` is a span for code: its words in Courier on a light tint. A block 
 ## Footnotes
 
 An `fn` inside a text puts a small raised number in the line and its note at the bottom of the page where the number lands. See [Footnote](?p=doc/layout/footnote).
+
+## What a text holds
+
+A text holds words, `span`, `code-span` and `fn`, and nothing else. Any other element in it is an error that names it and what a text holds, and so is an element inside a span, a code span or a footnote: a footnote holds words and spans, and a span or a code span holds words only. A text is not HTML, so `<b>`, `<i>`, `<a>` and `<br/>` stop the render with an error rather than drop their words. Bold words are a span with `bold="true"`, a link is a span with `href`, and a new line is a new `text`.
 
 ## Widows and orphans
 

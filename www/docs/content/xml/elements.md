@@ -388,15 +388,16 @@ Paragraph or inline text.
 | `data-value` | string  | —         | Dot-path to a scalar value that replaces the text |
 | `ocg` | string | — | `print` or `screen`: shown only in print, or only on screen. See [Print and screen content](?p=print-and-screen) |
 
-Children: `span` for inline style overrides, `code-span` for a run of code, and `fn` for a footnote.
+Children: `span` for inline style overrides, `code-span` for a run of code, and `fn` for a footnote. A text holds words and these three only: any other element in it, such as an HTML `<b>`, `<a>` or `<br/>`, is an error that names it. Bold words are a `span` with `bold="true"`, and a link is a `span` with `href`.
 
 ### `span`
 
-Inline text with overridden style.
+Inline text with overridden style. It holds words only: an element in it is an error.
 
 | Attribute   | Type    | Description |
 |-------------|---------|-------------|
 | `font`      | string  | Font override |
+| `bold`      | boolean | The bold face of a built-in font |
 | `color`     | color   | Color override |
 | `href`      | URL     | Makes the span a link: a URL, or `#id` to jump to the bookmark with that id |
 | `bookmark-ref` | string | Makes the span a cross-reference to the bookmark with that id: a link to it. In its words, `{bookmark-page}` prints the page the bookmark is on, as that page's footer prints it, and `{bookmark-label}` its label. An id no bookmark has, another `{…}` in the words, and `href` beside it are errors. See [Referring to a bookmark](?p=doc/layout/bookmark#referring-to-a-bookmark) |
@@ -407,7 +408,7 @@ A space falls between a span and the text around it only where the text has whit
 
 ### `code-span`
 
-A run of code inside a `text`: its words in Courier on a light tint, drawn behind them. White space in it collapses as in the text around it, and like a `span` it is not broken inside. See [Code](?p=doc/layout/code#code-in-a-line-of-text).
+A run of code inside a `text`: its words in Courier on a light tint, drawn behind them. White space in it collapses as in the text around it, and like a `span` it is not broken inside. It holds words only: an element in it is an error. See [Code](?p=doc/layout/code#code-in-a-line-of-text).
 
 | Attribute    | Type   | Default   | Description |
 |--------------|--------|-----------|-------------|
@@ -417,7 +418,7 @@ A run of code inside a `text`: its words in Courier on a light tint, drawn behin
 
 ### `fn`
 
-A footnote, inside a `text` of the layout. Its place in the text shows a small raised number, and the words it holds go at the bottom of the page where that number lands, under a short rule, in the order of the numbers. It takes no attributes, and holds words and `span` elements. A page with notes has less room for its text, so a line whose note would not fit moves to the next page with it. The numbers start over where `footnote-counter` on the `document` or a `section` says.
+A footnote, inside a `text` of the layout. Its place in the text shows a small raised number, and the words it holds go at the bottom of the page where that number lands, under a short rule, in the order of the numbers. It takes no attributes, and holds words and `span` elements: any other element in it, a `code-span` too, is an error. A page with notes has less room for its text, so a line whose note would not fit moves to the next page with it. The numbers start over where `footnote-counter` on the `document` or a `section` says.
 
 Only a `text` of the layout can hold one: an `fn` in a `text-at`, a table or a `region` is an error. See [Footnote](?p=doc/layout/footnote).
 
@@ -721,7 +722,7 @@ Takes the same attributes as `circle`, with `rx` and `ry` in place of `r`. Its b
 
 ### `text-at`
 
-Text at a fixed place. It is the layout's `text`: `max-lines`, `ellipsis` and `line-height` are the layout text's attributes, with `text-at`'s own defaults (one line, and a `width` above 1). Its font, size and color default to its layer's. Children: `span`, as in `text`.
+Text at a fixed place. It is the layout's `text`: `max-lines`, `ellipsis` and `line-height` are the layout text's attributes, with `text-at`'s own defaults (one line, and a `width` above 1). Its font, size and color default to its layer's. Children: `span` and `code-span`, as in `text`. Any other element in it is an error that names it.
 
 | Attribute     | Type      | Default     | Description |
 |---------------|-----------|-------------|-------------|

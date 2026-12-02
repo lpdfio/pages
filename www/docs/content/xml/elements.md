@@ -152,7 +152,7 @@ Document properties written to the PDF. Child of `document`, before the sections
 | `subject`  | string | Subject |
 | `keywords` | string | Keywords |
 | `creator`  | string | Creating application |
-| `lang`     | string | The language of the text, as a language tag such as `en-US`, which a screen reader reads it in. A [PDF/UA](?p=pdfua) document needs it, and a PDF/A document of [level a](?p=pdfa#level-a) takes it only as a language tag |
+| `lang`     | string | The language of the text, as a language tag such as `en`, `en-US` or `de-CH`. Every file carries it, tagged or not, and a read-aloud voice or a screen reader reads the text in it. A value that is not a language tag, such as `en_US`, is an error. A [PDF/UA](?p=pdfua) document needs it |
 
 ### `output`
 

@@ -375,28 +375,34 @@ export class LpdfEngine {
     /**
      * Draw PNG stamps over the pages of an existing PDF, and return the file with them added as an incremental
      * update: the input, byte for byte, then the images and the pages they change. The original bytes stay as they
-     * were, so an owner password and its permissions stay, and so does a digital signature's revision.
+     * were, so an owner password and its permissions stay. The bytes a digital signature signed stay too, but
+     * Acrobat shows the signature as invalid, since the stamp changes a page after signing, so a signed file is an
+     * error unless `allow-signed` is set.
      *
      * `stamps` is a JSON list of stamps, each with an `image`, the name of a PNG loaded with `load_image`, a `page`
      * scope, a box (`x`, `y`, `anchor`, `width`, `height`, placed as a layer element is) and how the image sits in it
-     * (`align`, `justify`, `scale`, `max-grow`). Without a valid license key, each stamped page gets the attribution
-     * line of a render in its top-right corner.
+     * (`align`, `justify`, `scale`, `max-grow`). `options` is a JSON object of `allow-signed`, off by default, or
+     * empty. Without a valid license key, each stamped page gets the attribution line of a render in its top-right
+     * corner.
      * @param {Uint8Array} pdf
      * @param {string} stamps
+     * @param {string} options
      * @returns {Uint8Array}
      */
-    stamp(pdf, stamps) {
+    stamp(pdf, stamps, options) {
         const ptr0 = passArray8ToWasm0(pdf, wasm.__wbindgen_malloc);
         const len0 = WASM_VECTOR_LEN;
         const ptr1 = passStringToWasm0(stamps, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len1 = WASM_VECTOR_LEN;
-        const ret = wasm.lpdfengine_stamp(this.__wbg_ptr, ptr0, len0, ptr1, len1);
+        const ptr2 = passStringToWasm0(options, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len2 = WASM_VECTOR_LEN;
+        const ret = wasm.lpdfengine_stamp(this.__wbg_ptr, ptr0, len0, ptr1, len1, ptr2, len2);
         if (ret[3]) {
             throw takeFromExternrefTable0(ret[2]);
         }
-        var v3 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+        var v4 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
         wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
-        return v3;
+        return v4;
     }
 }
 if (Symbol.dispose) LpdfEngine.prototype[Symbol.dispose] = LpdfEngine.prototype.free;

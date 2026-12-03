@@ -30,7 +30,7 @@ import { php as phpLang } from '@codemirror/lang-php';
 import { csharp, java } from '@codemirror/legacy-modes/mode/clike';
 
 import {
-    LPDF_URL, LPDFWEB_URL,
+    LPDF_URL, LPDFWEB_URL, ENGINE_URL,
     VIEWER_URL, EXAMPLES_BASE,
 } from './demo/assets';
 
@@ -513,8 +513,8 @@ class LpdfDemo extends LitElement {
             const { initLpdf }                          = await import(/* @vite-ignore */ LPDF_URL);
             const { default: initLpdfWeb, codegen_wasm } = await import(/* @vite-ignore */ LPDFWEB_URL);
 
-            lpdfEngine = await initLpdf();
-            await initLpdfWeb();
+            lpdfEngine = await initLpdf(ENGINE_URL);
+            await initLpdfWeb({ module_or_path: ENGINE_URL });
 
             // Store codegen on the instance so _generateCode can use it.
             (this as any)._codegen = codegen_wasm;

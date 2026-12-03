@@ -160,7 +160,7 @@ jobs:
 
           ## How it was checked
 
-          Build the site renders every docs example with this copy. It also checks that the demo's three engine files come from one engine: that `lpdf-web.js` and `browser.js` define every import the wasm asks for and call only exports it has, and that `browser.js` calls each of them with as many arguments as `lpdf-web.js` does. The workflow ran that check before it opened or updated this PR. If it fails here after a change to the demo's files, `docs-site/README.md` (*The engine copy*) says how to rebuild `browser.js`.
+          Build the site renders every docs example with this copy. It also checks that the demo's three engine files come from one engine: that `lpdf-web.js` and `browser.js` define every import the wasm asks for and call only exports it has, and that `browser.js` calls each of them with as many arguments as `lpdf-web.js` does. The workflow ran that check before it opened or updated this PR. Build the site also opens the landing page in headless Chrome, and fails unless the demo starts and draws its example's PDF. If it fails here after a change to the demo's files, `docs-site/README.md` (*The engine copy*) says how to rebuild `browser.js`.
 
           Opened by the Engine refresh workflow, which keeps this PR and its branch and updates them on each release candidate and release. A docs PR that failed on the older copy passes once this is merged and the PR is closed and reopened, which starts its checks again on a new merge with main.
           EOF

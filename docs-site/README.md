@@ -124,6 +124,14 @@ to start in the visitor's browser. When it fails:
   `ui/demo` and to `www/assets/js/lpdf-demo`. A fix pushed to the `engine-refresh` branch itself doesn't last: the next
   release candidate builds the branch again from `main`.
 
+That check reads the files; `scripts/check-demo.mjs` runs them. *Build the site* serves the site as prod gets it,
+opens the landing page in headless Chrome, scrolls the demo into view, and fails unless the example select is enabled,
+the editor holds the example and the viewer draws a page of its PDF. The demo loads its engine, its glue and the viewer
+from files beside its script, so a file that isn't where the code looks for it passes the first check and fails this
+one: a `browser.js` from lpdf-js `main` that looked for the engine in a `wasm/` folder went to lpdf.io that way. The
+failure prints the demo's error and the requests that failed. Run it on an assembled site with
+`node scripts/check-demo.mjs <site-dir>`, or on `../www`; Chrome is the machine's own, or `CHROME_PATH`.
+
 Nothing merges the PR: merge it when the copy should move. A docs PR for a feature the old copy lacks fails
 *Check the docs examples render*. Once the refresh PR is merged, close and reopen the docs PR: a re-run reuses the
 merge commit of the original run, and a reopened PR gets a new merge with `main`. For a release the dispatch

@@ -121,6 +121,13 @@ jobs:
               bash ./.github/set-stage.sh "$RUNNER_TEMP/site-$stage" "$stage"
           done
 
+      # The demo loads its engine, its glue and the viewer at runtime. A file that isn't where the code looks for
+      # it builds and deploys fine, and the demo's engine never starts in the visitor's browser, so this opens the
+      # demo of the site as prod gets it in headless Chrome and waits for it to draw its PDF.
+      - name: Check the demo starts
+        run: node scripts/check-demo.mjs "$RUNNER_TEMP/site-prod"
+        working-directory: docs-site
+
       - uses: actions/upload-artifact@v6
         if: github.event_name != 'pull_request'
         with:

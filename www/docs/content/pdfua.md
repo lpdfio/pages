@@ -35,8 +35,8 @@ PDF/UA (ISO 14289-1) is the PDF a screen reader can read: a tagged PDF that says
 
 | Element | Attribute | Type | Description |
 |---------|-----------|------|-------------|
-| [`output`](?p=xml/elements#output) | `pdfua` | `1` | Writes the PDF as PDF/UA-1, a tagged PDF. Without it, or a `pdfa` of [level a](?p=pdfa#level-a), which tags the file too, nothing is tagged, and the attributes below change nothing |
-| [`meta`](?p=xml/elements#meta) | `lang` | language tag | The language of the text, such as `en`, `en-US` or `de-CH`, which a screen reader reads it in. Required with `pdfua` |
+| [`output`](?p=xml/elements#output) | `pdfua` | `1` | Writes the PDF as PDF/UA-1, a tagged PDF. Without it, or a `pdfa` of [level a](?p=pdfa#level-a), which tags the file too, nothing is tagged, and `role` and `alt` below change nothing |
+| [`meta`](?p=xml/elements#meta) | `lang` | language tag | The language of the text, such as `en`, `en-US` or `de-CH`, which a screen reader reads it in. Required with `pdfua`. Every file carries it, tagged or not |
 | [`text`](?p=xml/elements#text) | `role` | `h1` … `h6` | Makes the text a heading. A text without it is a paragraph |
 | [`img`](?p=xml/elements#img-layout), [`barcode`](?p=xml/elements#barcode), [`chart`](?p=xml/elements#chart) | `alt` | string | What the image or the chart shows, or what the barcode is for; `alt=""` marks it as decoration. Required with `pdfua` on every image, barcode and chart of the layout but a header's or a footer's, which are decoration |
 | [`layer`](?p=xml/elements#layer) | `alt` | string | Makes the layer one figure with that description. Without it a layer is decoration |
@@ -102,7 +102,7 @@ A document built in code asks for PDF/UA in its `output` and gives its language 
 Lpdf writes what PDF/UA needs and repairs nothing of the document's own. Each of these stops the render with an error that says what to change:
 
 - no `title` on `meta`: a reader shows it in place of the file name
-- no `lang` on `meta`, or one that is not a language tag
+- no `lang` on `meta`
 - an `img`, a `barcode` or a `chart` of the layout without `alt`, but in a header or a footer: the error names the image by its name and the barcode by its data
 - a first heading that is not an `h1`, or a heading that skips a level going down
 - text in a built-in font, such as the default Helvetica, which is not embedded: declare a font in `assets` and set it with `font` on the document or the text. The error names the text

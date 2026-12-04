@@ -132,4 +132,4 @@ license term already paid for.
 Plano, Texas, United States
 [support@lpdf.io](mailto:support@lpdf.io)
 
-See also: [Software License](/license/) · [Terms of Service](/terms/) · [Privacy Policy](/privacy/)
+See also: [Software License](/license/) · [Terms of Service](https://codesense.dev/terms/) · [Privacy Policy](https://codesense.dev/privacy/)

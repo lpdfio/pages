@@ -18,8 +18,8 @@
 // draw what is now in the HTML. Its script tag names the bundle to load once that is done, in data-prerendered-src
 // (<script defer src="lpdf-pages-md.js" data-prerendered-src="lpdf-pages.js">), and this puts it in the src.
 //
-// The links carry the deploy placeholders the bundle does (__PORTAL_URL__). set-stage.sh replaces them in the
-// pages as it does in the bundle.
+// The links carry the deploy placeholders the bundle does (__PORTAL_URL__, __CODESENSE_URL__). set-stage.sh
+// replaces them in the pages as it does in the bundle.
 //
 // A page with nothing to draw is left as it is, and so is one that was drawn already: its elements are not empty.
 //

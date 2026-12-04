@@ -48,15 +48,3 @@ pages:
     title: "Lpdf — License"
     description: "Lpdf License — Community (free), Professional, and Enterprise terms. No seat limits, per-production-system pricing."
     index: false
-
-  - path: /privacy
-    canonical: https://lpdf.io/privacy/
-    title: "Lpdf — Privacy Policy"
-    description: "The Codesense Privacy Policy, which covers the account portal and product websites. The Lpdf library itself collects no data."
-    index: false
-
-  - path: /terms
-    canonical: https://lpdf.io/terms/
-    title: "Lpdf — Terms of Service"
-    description: "The Codesense Terms of Service, which govern the account portal and license purchases for every Codesense product."
-    index: false

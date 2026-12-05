@@ -200,7 +200,7 @@ foreach ($letters as $i => $letter) {
 
 ## Options of a split
 
-The names are written in each language's case: `allowSigned` in JavaScript and PHP, `allow_signed` in Python, `AllowSigned` in C#, and `allowSigned(…)` in Java. The options argument is optional, and each option is off by default.
+The options are an object in JavaScript and a `SplitOptions` in Python, Java, C# and PHP, the last argument of `split` and `splitEvery`. The names are written in each language's case: `allowSigned` in JavaScript and PHP, `allow_signed` in Python, `AllowSigned` in C#, and `allowSigned(…)` in Java. The options argument is optional, and each option is off by default.
 
 | Option | Values | Default | Description |
 |--------|--------|---------|-------------|
@@ -231,12 +231,14 @@ A split refuses a file it would print wrong, where it can tell, and pieces it ca
 | Names a page the file doesn't have | `contract.pdf: piece 2 (4-9): the PDF has no page 9: it has 5 pages` | Name pages the file has, or use `last` |
 | Has a scope that names no page | `contract.pdf: piece 2 (even): the scope names no page of the PDF, which has 1 page` | Leave that piece out |
 | Has a scope that can't be read | `contract.pdf: piece 2 (two): invalid page scope 'two': 'two' is not a number` | Write the scope as the table above does |
-| Has no pieces, or more than 10,000 | `contract.pdf: split makes 10000 pieces at most, and 12000 were given` | Split the file in several calls |
+| Has no pieces | `contract.pdf: no pieces were given: give split at least one page scope` | Give a scope for each piece |
+| Has more than 10,000 pieces | `contract.pdf: split makes 10000 pieces at most, and 12000 were given` | Split the file in several calls |
 | Has a count of pages under 1, or not whole | `contract.pdf: a piece holds a whole number of pages, 1 or more, not 0` | Give 1 or more |
 | Is of a file that needs a password to open | `contract.pdf: the PDF needs a password to open, and a split can't open it: remove the password first` | Remove the open password first |
 | Is of a file whose owner password restricts printing or copying | `contract.pdf: the owner restricts printing or copying: set the allow-restricted option to split it anyway` | Set `allowRestricted` |
 | Is of a signed file | `contract.pdf: the file is signed, and a split can't keep a signature, …` | Set `allowSigned`, which drops the signature |
 | Has a page with a form field that has a value and no stored appearance | `contract.pdf: piece 2 (1-2): page 2: the form field 'name' has a value but no stored appearance, so it would print blank: …` | Open the file in a PDF viewer and save it, which stores the appearance |
+| Has a page with a form field that has a value, in a form that asks a viewer to redraw its fields | `contract.pdf: piece 2 (1-2): page 2: the form field 'name' has a value, and the form asks a viewer to redraw its fields (NeedAppearances), so the stored appearance may be out of date and would print wrong: …` | Open the file in a PDF viewer and print it to a new PDF, which draws each field as the viewer shows it |
 | Is of a file that can't be read, or isn't a PDF | `notes.txt: the file is not a PDF: it doesn't start with %PDF-` | Give the PDF |
 | Is of a file with no pages | `contract.pdf: the PDF has no pages` | Give a file with pages |
 

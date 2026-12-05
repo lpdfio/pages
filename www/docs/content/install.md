@@ -483,7 +483,7 @@ lpdf.loadFont('inter', new Uint8Array(await font.arrayBuffer()))
 const pdf = await lpdf.render(xml)
 ```
 
-What `initLpdf` returns has `render`, `stamp`, `merge` and `checkLicenseKey`, as the engine has in Node.js, and `loadFont`, `loadImage`, `loadFile`, `loadProfile` and `loadMarkdownStyles`. Its third argument takes the engine's options, `timeout` and `maxMemoryMb`, as below. Renders, stamps and merges run one at a time on a Web Worker, so the page stays responsive. The worker starts from a `blob:` URL: a page with a Content-Security-Policy allows `blob:` in `worker-src`, and `'wasm-unsafe-eval'` in its `script-src`, or its `default-src` where it sets no `script-src`, for the engine `initLpdf` compiles.
+What `initLpdf` returns has `render`, `stamp`, `merge`, `split`, `splitEvery` and `checkLicenseKey`, as the engine has in Node.js, and `loadFont`, `loadImage`, `loadFile`, `loadProfile` and `loadMarkdownStyles`. Its third argument takes the engine's options, `timeout` and `maxMemoryMb`, as below. Renders, stamps, merges and splits run one at a time on a Web Worker, so the page stays responsive. The worker starts from a `blob:` URL: a page with a Content-Security-Policy allows `blob:` in `worker-src`, and `'wasm-unsafe-eval'` in its `script-src`, or its `default-src` where it sets no `script-src`, for the engine `initLpdf` compiles.
 
 Two things differ from Node.js:
 

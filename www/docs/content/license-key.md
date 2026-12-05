@@ -55,7 +55,7 @@ $engine = L::engine()->setLicenseKey(getenv('LPDF_LICENSE_KEY'));
 ```
 :::
 
-The key applies to every call on that engine: `render`, `stamp` and `merge`.
+The key applies to every call on that engine: `render`, `stamp`, `merge`, `split` and `splitEvery`.
 
 In JavaScript, Python, Java and C# an unset variable is an error, not an empty key. To render without a key, leave the call out, or pass an empty string.
 
@@ -73,7 +73,7 @@ const lpdf = await initLpdf(wasmUrl, licenseKey)
 
 ## Without a key
 
-Without a valid key every page carries a small attribution line in its top-right corner: the Lpdf mark and the name. A render draws it on every page. A stamp draws it on the pages it stamps, and a merge on every merged page, as [Stamping existing PDFs](?p=stamp#without-a-license-key) and [Merging PDFs for print](?p=merge#without-a-license-key) describe.
+Without a valid key every page carries a small attribution line in its top-right corner: the Lpdf mark and the name. A render draws it on every page. A stamp draws it on the pages it stamps, a merge on every merged page, and a split on every page of every piece, as [Stamping existing PDFs](?p=stamp#without-a-license-key), [Merging PDFs for print](?p=merge#without-a-license-key) and [Splitting PDFs for print](?p=split#without-a-license-key) describe.
 
 A key the engine doesn't accept draws the line too, such as an expired key, a key issued for another major version of Lpdf, or a key issued for another Codesense product. The render doesn't fail. [Check a key](#check-a-key) says which of these it is.
 

@@ -438,6 +438,9 @@ footer { background: var(--bg-chrome); border-top: 1px solid var(--border); }
     color: var(--text-subtle);
     user-select: none;
 }
+/* Below 600px the name, the slash and the registry sit closer, as on the other product sites (the portal's
+   pages-base.css), where the longest rows need it to fit a phone's column (user, 2026-12-05). */
+@media (max-width: 37.5rem) { .footer-columns .rl-row:has(> .footer-sdk) { gap: 0.25rem; } }
 /* No rule above the copyright. The footer already has one — its own border-top — and a second
    inside a block that has no other dividers reads as two stacked footers rather than one. Space
    separates it instead, balanced against the 2rem the columns end on. */

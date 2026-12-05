@@ -121,6 +121,7 @@ export default defineConfig({
                         { slug: 'attachments', label: 'Attachments' },
                         { slug: 'stamp', label: 'Stamping existing PDFs' },
                         { slug: 'merge', label: 'Merging PDFs for print' },
+                        { slug: 'split', label: 'Splitting PDFs for print' },
                     ],
                 },
                 {

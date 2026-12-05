@@ -193,5 +193,9 @@
     "merge": {
         "title": "Merge PDFs into one for printing with Lpdf",
         "description": "Merge several PDFs from different sources into one made for printing, flattened as they look, with a blank side for double-sided printing, in five languages."
+    },
+    "split": {
+        "title": "Split a PDF into pages or ranges for printing with Lpdf",
+        "description": "Split one PDF into a file for each page, range or run of pages, made for printing and small, from JavaScript, Python, Java, C# or PHP."
     }
 }

@@ -29,12 +29,12 @@ await writeFile('contracts-to-print.pdf', merged)
 
 ```python
 from pathlib import Path
-from lpdf import L, MergeOptions, MergeSource
+from lpdf import L, MergeOptions, PdfSource
 
 engine = L.engine()
 
 merged = engine.merge(
-    [MergeSource(name=name, pdf=Path(name).read_bytes())
+    [PdfSource(name=name, pdf=Path(name).read_bytes())
      for name in ('contract-a.pdf', 'contract-b.pdf', 'contract-c.pdf')],
     MergeOptions(double_sided=True),
 )
@@ -47,7 +47,7 @@ Path('contracts-to-print.pdf').write_bytes(merged)
 ```java
 import io.lpdf.L;
 import io.lpdf.MergeOptions;
-import io.lpdf.MergeSource;
+import io.lpdf.PdfSource;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -56,9 +56,9 @@ var engine = L.engine();
 
 byte[] merged = engine.merge(
     List.of(
-        new MergeSource().name("contract-a.pdf").pdf(Files.readAllBytes(Path.of("contract-a.pdf"))),
-        new MergeSource().name("contract-b.pdf").pdf(Files.readAllBytes(Path.of("contract-b.pdf"))),
-        new MergeSource().name("contract-c.pdf").pdf(Files.readAllBytes(Path.of("contract-c.pdf")))),
+        new PdfSource().name("contract-a.pdf").pdf(Files.readAllBytes(Path.of("contract-a.pdf"))),
+        new PdfSource().name("contract-b.pdf").pdf(Files.readAllBytes(Path.of("contract-b.pdf"))),
+        new PdfSource().name("contract-c.pdf").pdf(Files.readAllBytes(Path.of("contract-c.pdf")))),
     new MergeOptions().doubleSided(true));
 Files.write(Path.of("contracts-to-print.pdf"), merged);
 ```
@@ -74,9 +74,9 @@ var engine = L.Engine();
 
 byte[] merged = engine.Merge(
     [
-        new MergeSource { Name = "contract-a.pdf", Pdf = await File.ReadAllBytesAsync("contract-a.pdf") },
-        new MergeSource { Name = "contract-b.pdf", Pdf = await File.ReadAllBytesAsync("contract-b.pdf") },
-        new MergeSource { Name = "contract-c.pdf", Pdf = await File.ReadAllBytesAsync("contract-c.pdf") },
+        new PdfSource { Name = "contract-a.pdf", Pdf = await File.ReadAllBytesAsync("contract-a.pdf") },
+        new PdfSource { Name = "contract-b.pdf", Pdf = await File.ReadAllBytesAsync("contract-b.pdf") },
+        new PdfSource { Name = "contract-c.pdf", Pdf = await File.ReadAllBytesAsync("contract-c.pdf") },
     ],
     new MergeOptions { DoubleSided = true });
 await File.WriteAllBytesAsync("contracts-to-print.pdf", merged);
@@ -90,16 +90,16 @@ await File.WriteAllBytesAsync("contracts-to-print.pdf", merged);
 require_once 'vendor/autoload.php';
 
 use Lpdf\Engine\MergeOptions;
-use Lpdf\Engine\MergeSource;
+use Lpdf\Engine\PdfSource;
 use Lpdf\L;
 
 $engine = L::engine();
 
 $merged = $engine->merge(
     [
-        new MergeSource(name: 'contract-a.pdf', pdf: file_get_contents('contract-a.pdf')),
-        new MergeSource(name: 'contract-b.pdf', pdf: file_get_contents('contract-b.pdf')),
-        new MergeSource(name: 'contract-c.pdf', pdf: file_get_contents('contract-c.pdf')),
+        new PdfSource(name: 'contract-a.pdf', pdf: file_get_contents('contract-a.pdf')),
+        new PdfSource(name: 'contract-b.pdf', pdf: file_get_contents('contract-b.pdf')),
+        new PdfSource(name: 'contract-c.pdf', pdf: file_get_contents('contract-c.pdf')),
     ],
     new MergeOptions(doubleSided: true),
 );
@@ -119,7 +119,7 @@ The names are written in each language's case: `allowSigned` in JavaScript and P
 | `allowRestricted` | `true` `false` | `false` | Merge a file whose owner password restricts printing or copying. Without it, such a file is an error |
 | `doubleSided` | `true` `false` | `false` | Add a blank side after a document with an odd number of pages, so that each document starts on a front side when the result is printed on both sides of the sheet |
 
-A file is described by two fields: `name`, the file's name as you want it in errors (`contract-b.pdf`), and `pdf`, its bytes.
+A file is a `PdfSource`, as the file of a [split](?p=split) is, with two fields: `name`, the file's name as you want it in errors (`contract-b.pdf`), and `pdf`, its bytes.
 
 ## What the merged file holds
 

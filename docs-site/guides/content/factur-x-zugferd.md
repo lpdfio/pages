@@ -1415,7 +1415,7 @@ Leaving out `createdOn` stops the call with `generatePdf needs createdOn, which 
 :::
 
 ::: sdk python
-Leaving out `created_on` is a `TypeError` before the engine runs: pass it, as step 2 does. The engine's own errors reach Python as an `EngineException`, whose message starts with `lpdf render error: `.
+Leaving out `created_on` is a `TypeError` before the engine runs: pass it, as step 2 does.
 :::
 
 ::: sdk java
@@ -1427,7 +1427,7 @@ Leaving out `CreatedOn` does not compile, since it is a `required` member of `Ge
 :::
 
 ::: sdk php
-Leaving out `createdOn` is an `ArgumentCountError`, since `GeneratePdfOptions` requires it: pass it, as step 2 does. The engine's own errors reach PHP with `lpdf render error: ` before the message.
+Leaving out `createdOn` is an `ArgumentCountError`, since `GeneratePdfOptions` requires it: pass it, as step 2 does.
 :::
 
 All of them are listed under [Factur-X / ZUGFeRD, what it checks](https://lpdf.io/docs/factur-x-zugferd/#what-it-checks).

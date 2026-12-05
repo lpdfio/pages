@@ -492,7 +492,7 @@ Two things differ from Node.js:
 
 ## Time limit
 
-A render stops after 5 seconds with the SDK's render error, which names the limit: `The render timed out after 5 seconds.` A PDF renders in milliseconds, so a render that runs that long is a document far larger than usual or a fault in the engine, and stopping it frees the thread or the process it held. `timeout` on the engine sets another limit, in seconds, and `timeout: 0` sets none. A render stopped at its limit leaves the engine as it was, and the next render runs as usual.
+A render stops after 5 seconds with the SDK's render error, which names the limit: `The render timed out after 5 seconds.` A stamp, a merge and a split stop at the same limit, with the error naming them: `The split timed out after 5 seconds.` A PDF renders in milliseconds, so a render that runs that long is a document far larger than usual or a fault in the engine, and stopping it frees the thread or the process it held. `timeout` on the engine sets another limit, in seconds, and `timeout: 0` sets none. A render stopped at its limit leaves the engine as it was, and the next render runs as usual.
 
 ::: sdk js
 

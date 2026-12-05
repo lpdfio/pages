@@ -232,7 +232,7 @@ A split refuses a file it would print wrong, where it can tell, and pieces it ca
 | Has a scope that names no page | `contract.pdf: piece 2 (even): the scope names no page of the PDF, which has 1 page` | Leave that piece out |
 | Has a scope that can't be read | `contract.pdf: piece 2 (two): invalid page scope 'two': 'two' is not a number` | Write the scope as the table above does |
 | Has no pieces | `contract.pdf: no pieces were given: give split at least one page scope` | Give a scope for each piece |
-| Has more than 10,000 pieces | `contract.pdf: split makes 10000 pieces at most, and 12000 were given` | Split the file in several calls |
+| Has more than 10,000 pieces | `contract.pdf: split makes 10000 pieces at most, and 12000 were given`, and from `splitEvery` `letters.pdf: split makes 10000 pieces at most, and 1 page a piece makes 12000 of the PDF's 12000 pages` | Split the file in several calls, or with `splitEvery` put more pages in a piece |
 | Has a count of pages under 1, or not whole | `contract.pdf: a piece holds a whole number of pages, 1 or more, not 0` | Give 1 or more |
 | Is of a file that needs a password to open | `contract.pdf: the PDF needs a password to open, and a split can't open it: remove the password first` | Remove the open password first |
 | Is of a file whose owner password restricts printing or copying | `contract.pdf: the owner restricts printing or copying: set the allow-restricted option to split it anyway` | Set `allowRestricted` |

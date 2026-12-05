@@ -51,6 +51,7 @@ The other areas, and the page that covers each:
 - **Attachments:** files carried inside the PDF: [Attachments](?p=attachments).
 - **Stamping existing PDFs:** images drawn over the pages of a PDF Lpdf did not make: [Stamping existing PDFs](?p=stamp).
 - **Merging PDFs for print:** existing PDFs, merged into one made for printing: [Merging PDFs for print](?p=merge).
+- **Splitting PDFs for print:** an existing PDF, split into a file for each page, range or run of pages: [Splitting PDFs for print](?p=split).
 - **Data binding:** filling a document from JSON, and records by the hundreds of thousands: [Data binding](?p=data/binding) and [Bulk records](?p=data/bulk).
 - **Bookmarks, page labels and metadata:** [Bookmark](?p=doc/layout/bookmark), [Section, page numbers](?p=doc/section#page-numbers) and [All elements, meta](?p=xml/elements#meta).
 - **Render limits:** time and memory: [Installation, time limit](?p=install#time-limit) and [memory limit](?p=install#memory-limit).

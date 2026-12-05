@@ -483,7 +483,7 @@ lpdf.loadFont('inter', new Uint8Array(await font.arrayBuffer()))
 const pdf = await lpdf.render(xml)
 ```
 
-What `initLpdf` returns has `render`, `stamp`, `merge` and `checkLicenseKey`, as the engine has in Node.js, and `loadFont`, `loadImage`, `loadFile`, `loadProfile` and `loadMarkdownStyles`. Its third argument takes the engine's options, `timeout` and `maxMemoryMb`, as below. Renders, stamps and merges run one at a time on a Web Worker, so the page stays responsive. The worker starts from a `blob:` URL: a page with a Content-Security-Policy allows `blob:` in `worker-src`, and `'wasm-unsafe-eval'` in its `script-src`, or its `default-src` where it sets no `script-src`, for the engine `initLpdf` compiles.
+What `initLpdf` returns has `render`, `stamp`, `merge`, `split`, `splitEvery` and `checkLicenseKey`, as the engine has in Node.js, and `loadFont`, `loadImage`, `loadFile`, `loadProfile` and `loadMarkdownStyles`. Its third argument takes the engine's options, `timeout` and `maxMemoryMb`, as below. Renders, stamps, merges and splits run one at a time on a Web Worker, so the page stays responsive. The worker starts from a `blob:` URL: a page with a Content-Security-Policy allows `blob:` in `worker-src`, and `'wasm-unsafe-eval'` in its `script-src`, or its `default-src` where it sets no `script-src`, for the engine `initLpdf` compiles.
 
 Two things differ from Node.js:
 
@@ -492,7 +492,7 @@ Two things differ from Node.js:
 
 ## Time limit
 
-A render stops after 5 seconds with the SDK's render error, which names the limit: `The render timed out after 5 seconds.` A PDF renders in milliseconds, so a render that runs that long is a document far larger than usual or a fault in the engine, and stopping it frees the thread or the process it held. `timeout` on the engine sets another limit, in seconds, and `timeout: 0` sets none. A render stopped at its limit leaves the engine as it was, and the next render runs as usual.
+A render stops after 5 seconds with the SDK's render error, which names the limit: `The render timed out after 5 seconds.` A stamp, a merge and a split stop at the same limit, with the error naming them: `The split timed out after 5 seconds.` A PDF renders in milliseconds, so a render that runs that long is a document far larger than usual or a fault in the engine, and stopping it frees the thread or the process it held. `timeout` on the engine sets another limit, in seconds, and `timeout: 0` sets none. A render stopped at its limit leaves the engine as it was, and the next render runs as usual.
 
 ::: sdk js
 

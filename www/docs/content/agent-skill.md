@@ -4,7 +4,7 @@ The Lpdf agent skill teaches an AI coding agent, such as Claude Code, Codex, Cur
 
 <video controls muted playsinline preload="none" width="800" height="500" poster="/docs/media/agent-skill-session.jpg" src="/docs/media/agent-skill-session.webm"></video>
 
-A Claude Code session on Sonnet with the skill, replayed from its transcript with the waits cut. The agent recreates an invoice from a PDF made with another tool, looks at its render beside the original and fixes what differs, then adds a route that renders the invoice from the app's data. The session took under two minutes.
+A Claude Code session on Sonnet with the skill, replayed from its transcript with the waits cut and the tools' output shortened. The agent recreates an invoice from a PDF made with another tool, compares its render with the original and fixes what it can, then adds a route that renders the invoice from the app's data. The session took under two minutes.
 
 ## What it does
 

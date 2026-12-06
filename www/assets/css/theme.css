@@ -48,6 +48,28 @@
     flex: 1;
 }
 
+/* ── tier-grid — the pricing page's cards side by side, their rows lined up ──
+   The cards share six rows (label, price, text, divider, list, button) through subgrid, so the
+   longest text sets the text row of all three and their dividers line up. One column when the
+   cards don't fit side by side. */
+.tier-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 304px));
+    justify-content: center;
+    gap: 1rem;
+    max-width: 72rem;
+    margin: 0 auto;
+}
+.tier-grid > tier-card,
+.tier-grid > tier-card > .tier-card-wrap,
+.tier-grid .tier-card {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 6;
+}
+.tier-grid .tier-card { row-gap: 1.25rem; }
+.tier-grid .tier-label { justify-self: start; }
+
 /* ── tier label pill inside the card: outlined, outlined, filled ──
    All three sit on the same brand edge, which is what says "this is a tier". Weight then
    steps through the label and the fill: Community muted, Professional in the brand, Enterprise

@@ -488,7 +488,7 @@ npx @lpdfio/lpdf codegen --input invoice.xml --target dotnet --output Invoice.cs
 | `--license` | The license key, or set `LPDF_LICENSE` ([License key](?p=license-key)) |
 | `--skip-encryption` | Render a document whose `<output>` asks for encryption without it. The command takes no passwords, which would show to anyone on the machine ([Encryption](?p=encryption)) |
 
-The fonts, images, files, colour profiles and Markdown styles a document names with `src` are read relative to the document, and the images of a Markdown file relative to it. In a folder, a document that fails is skipped with its error, and the others are rendered.
+The fonts, images, files, color profiles and Markdown styles a document names with `src` are read relative to the document, and the images of a Markdown file relative to it. In a folder, a document that fails is skipped with its error, and the others are rendered.
 
 `codegen` writes the code that builds the same document, as under *Create PDF with code*:
 
@@ -498,6 +498,8 @@ The fonts, images, files, colour profiles and Markdown styles a document names w
 | `--target` | `js`, `python`, `java`, `dotnet` or `php` |
 | `--output` | The file. Without it, the code goes to the command's output |
 | `--indent` | `2` or `4` spaces; 4 by default |
+
+The [Agent skill](?p=agent-skill) has an AI coding agent render with this command, look at the PDF and fix what it finds.
 
 ## JavaScript in a browser
 

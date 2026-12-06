@@ -34,7 +34,7 @@ pages:
   - path: /pricing
     canonical: https://lpdf.io/pricing/
     title: "Lpdf — Pricing"
-    description: "Free outside production at any company size, and in production under $1M revenue. Professional and Enterprise are licensed per production system, not per seat."
+    description: "Free for personal projects, open-source development and companies under $1M revenue. Professional and Enterprise are licensed per organization, not per seat."
     index: true
 
   - path: /support
@@ -46,5 +46,11 @@ pages:
   - path: /license
     canonical: https://lpdf.io/license/
     title: "Lpdf — License"
-    description: "Lpdf License — Community (free), Professional, and Enterprise terms. No seat limits, per-production-system pricing."
+    description: "The Lpdf License: free for personal use, companies under USD 1M of revenue, and schools and non-profits under USD 10M, with paid tiers set by company revenue."
+    index: false
+
+  - path: /license/2026-12-05
+    canonical: https://lpdf.io/license/2026-12-05/
+    title: "Lpdf — License of 2026-12-05"
+    description: "The Lpdf License as of 2026-12-05: free for personal use, companies under USD 1M, and schools and non-profits under USD 10M, paid tiers set by revenue."
     index: false

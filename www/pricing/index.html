@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- seo:start -->
     <title>Lpdf — Pricing</title>
-    <meta name="description" content="Free outside production at any company size, and in production under $1M revenue. Professional and Enterprise are licensed per production system, not per seat." />
+    <meta name="description" content="Free for personal projects, open-source development and companies under $1M revenue. Professional and Enterprise are licensed per organization, not per seat." />
     <link rel="canonical" href="https://lpdf.io/pricing/" />
     <meta property="og:title" content="Lpdf — Pricing" />
-    <meta property="og:description" content="Free outside production at any company size, and in production under $1M revenue. Professional and Enterprise are licensed per production system, not per seat." />
+    <meta property="og:description" content="Free for personal projects, open-source development and companies under $1M revenue. Professional and Enterprise are licensed per organization, not per seat." />
     <meta property="og:url" content="https://lpdf.io/pricing/" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://lpdf.io/assets/images/og-default.png" />
@@ -41,8 +41,8 @@
                             <span class="hero-title">Start free</span>
                         </h1>
                         <p class="section-body" style="max-width:38rem; margin:0 auto;">
-                            Always free for individuals, open-source, non-profits, and education.<br />
-                            For commercial use, licensing scales with your company.
+                            Free for personal use, open-source development, and companies under $1M.<br />
+                            Schools and non-profits are free under $10M.
                         </p>
                     </div>
                 </div>
@@ -57,8 +57,8 @@
                     </div>
                     <div style="font-size:.8125rem; color:var(--text-muted); line-height:1.6;">
                         No seat counting and no usage limits. <br />
-                        One license covers one production system: every server, environment, platform, and developer.
-                        <a href="#what-is-a-production-context" style="font-size:.8125rem; color:var(--brand-text); text-decoration:underline; text-underline-offset:2px;">Learn more</a>
+                        One license covers your whole organization: every product, server, environment, and developer.
+                        <a href="#what-does-a-license-cover" style="font-size:.8125rem; color:var(--brand-text); text-decoration:underline; text-underline-offset:2px;">Learn more</a>
                     </div>
                 </div>
                 <div class="rl-column rl-gap-m" style="width:304px; max-width:100%; padding:1rem; background:var(--bg-chrome); border:1px solid var(--border); border-radius:1.25rem;">
@@ -75,11 +75,14 @@
             </div>
         </section>
         <section style="padding: 0 1.5rem 5rem;">
-            <div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:stretch; gap:1rem; max-width:72rem; margin:0 auto;">
-                <tier-card tier="community"    show-cta style="display:flex; flex-direction:column; width:304px; max-width:100%;"></tier-card>
-                <tier-card tier="professional" show-cta style="display:flex; flex-direction:column; width:304px; max-width:100%;"></tier-card>
-                <tier-card tier="enterprise"   show-cta style="display:flex; flex-direction:column; width:304px; max-width:100%;"></tier-card>
+            <div class="tier-grid">
+                <tier-card tier="community"    show-cta></tier-card>
+                <tier-card tier="professional" show-cta></tier-card>
+                <tier-card tier="enterprise"   show-cta></tier-card>
             </div>
+            <p style="max-width:72rem; margin:1.5rem auto 0; text-align:center; font-size:.8125rem; color:var(--text-muted); line-height:1.6;">
+                Prices are in US dollars, before tax. Tax is added at checkout where it applies.
+            </p>
         </section>
         <section class="section section-sunken">
             <div class="container rl-column rl-gap-2xl" style="max-width: 48rem;">
@@ -89,39 +92,62 @@
                 </div>
 
                 <div>
-                    <div class="faq-item" id="what-is-a-production-context">
-                        <p class="faq-q">What is a production system?</p>
-                        <p class="faq-a">A production system is a distinct application or service you operate — one license covers it entirely, however many servers, environments, or team members are behind it. A few examples:<br><br>
-                        · A SaaS product with a web app, mobile app, and API → <strong>one production system</strong> (same product, same users)<br>
-                        · All internal tooling your team uses → <strong>one production system</strong> (internal use counts as one, however many tools)<br>
-                        · A second product serving a different customer base → <strong>a separate production system</strong><br><br>
-                        A $2M company shipping one product pays $299/yr total.</p>
+                    <div class="faq-item" id="what-does-a-license-cover">
+                        <p class="faq-q">What does a license cover?</p>
+                        <p class="faq-a">Everything your organization builds and runs with Lpdf: every product, server, environment, and developer. The people and businesses that use your products don't need a license of their own. A few examples:<br><br>
+                        · A company with three products that use Lpdf → <strong>one license</strong><br>
+                        · A SaaS app used by 500 businesses → <strong>the app maker's license</strong>; its customers need none<br>
+                        · Desktop software that customers install → <strong>the seller's license</strong>, and the seller may ship its key inside<br>
+                        · An app a consultancy builds for one client → <strong>the client's license</strong>, at the client's tier, whoever hosts it<br>
+                        · A library or framework built on Lpdf → <strong>each developer's own license</strong> for what they build with it<br><br>
+                        A $2M company pays $999 a year in total, however many products it ships.</p>
+                    </div>
+                    <div class="faq-item" id="what-counts-as-an-organization">
+                        <p class="faq-q">What counts as an organization?</p>
+                        <p class="faq-a">One legal entity, such as a company, a school, or a non-profit. If it is part of a group, the group's combined revenue sets the tier, and each company in the group that uses Lpdf needs a license of that tier: its own, or one Enterprise license that covers the group's companies. A company that uses Lpdf only through a sister company's service needs one too.</p>
                     </div>
                     <div class="faq-item">
-                        <p class="faq-q">What counts as commercial use?</p>
-                        <p class="faq-a">Running Lpdf in production: in a product or service others use, or in your company's live internal tools. Development, testing, CI and staff-only staging aren't production, and are free at any company size. Personal projects, open-source projects and non-profits are free in production too.</p>
+                        <p class="faq-q">How do I know which tier I need?</p>
+                        <p class="faq-a">Only production use can need a paid tier, and your organization's total revenue in its last tax year decides which: Community (free) under $1M, Professional from $1M to $10M, Enterprise above $10M. Schools, universities, and non-profits are free under $10M. Government institutions take Enterprise, and any organization may choose it. All tiers include the full engine with no feature differences.</p>
+                    </div>
+                    <div class="faq-item">
+                        <p class="faq-q">What counts as production?</p>
+                        <p class="faq-a">Running Lpdf on real data or for live business: in a product others use, or in your organization's own live tools. Development, testing, CI, evaluation, and staging on test data that only your staff can reach are not production, and neither are classes, coursework, and academic research. All of that is free at any size.</p>
+                    </div>
+                    <div class="faq-item">
+                        <p class="faq-q">Is open source free?</p>
+                        <p class="faq-a">Building, testing, and publishing an open-source project with Lpdf is free. Running one in production is use like any other: each organization that runs it needs the license its revenue calls for, which is free under $1M. A copy that comes inside someone else's product is covered by that product's license.</p>
                     </div>
                     <div class="faq-item">
                         <p class="faq-q">Can I try Lpdf before buying?</p>
                         <p class="faq-a">Yes, for as long as you need. Lpdf is free outside production at any company size. Get a free Community key to remove the attribution line, or run it without a key and the line stays. No credit card, no time limit.</p>
                     </div>
                     <div class="faq-item">
+                        <p class="faq-q">Will my price change?</p>
+                        <p class="faq-a">Not while you renew. A license keeps the price it was bought at for as long as it is renewed, also when the list price goes up. A renewal within 30 days after the term ends still counts, or 60 days for Enterprise. After a longer gap, the current price applies.</p>
+                    </div>
+                    <div class="faq-item">
+                        <p class="faq-q">What if our revenue grows?</p>
+                        <p class="faq-a">Nothing changes at once. When your revenue in a tax year passes a tier's limit, your free use or your license carries on until 90 days after the end of that tax year, and by then you move to the tier your revenue calls for. The same holds when another company comes to control yours.</p>
+                    </div>
+                    <div class="faq-item">
                         <p class="faq-q">What happens when my license key expires?</p>
-                        <p class="faq-a">PDF generation keeps working — the app never breaks. When a key expires, the attribution line (the Lpdf mark and name, in the top-right corner of each page) reappears on generated PDFs until you renew. Community and Professional keys expire shortly after the end of your license term: 7 days after for Community, 30 days after for Professional. After you renew, generate new keys from the portal. Enterprise keys have no expiry date — they are valid for the current major version of Lpdf. An expired key means unlicensed use: fine outside production, and in production for anyone who qualifies for Community. Organizations that need Professional or Enterprise need an active license to keep running in production.</p>
+                        <p class="faq-a">PDF generation keeps working — the app never breaks. When a key stops working, the attribution line (the Lpdf mark and name, in the top-right corner of each page) comes back on generated PDFs until you put in a new key. Community keys work for a year and 7 days, and you can generate new ones free for as long as you qualify. Professional keys work until 30 days after the end of the subscription term. Enterprise keys carry no date and work with the major version of Lpdf they were made for. A key is not the license: an organization that needs Professional or Enterprise needs that license in effect to keep running in production, whether or not its key still works.</p>
                     </div>
                     <div class="faq-item">
                         <p class="faq-q">Do I need to rotate my license key?</p>
-                        <p class="faq-a">Community and Professional need a new key each term: generate it from the portal after you renew, and deploy it like any config value. Enterprise keys are version-locked: the same key works until a new major version of Lpdf is released, at which point you generate a new key from the portal as part of the upgrade. No calendar-driven rotation for Enterprise.</p>
+                        <p class="faq-a">Community and Professional need a new key each term: generate it from the portal, and deploy it like any config value. Enterprise keys keep working with the major version of Lpdf they were generated for. When you upgrade to a new major version, you generate a new key from the portal. Releases numbered 0.x count as major version 1. No calendar-driven rotation for Enterprise.</p>
+                    </div>
+                    <div class="faq-item">
+                        <p class="faq-q">Can I build a PDF service with Lpdf?</p>
+                        <p class="faq-a">Not one you offer to others, without an agreement. No license covers providing anyone outside your company a product that competes with Lpdf: a document-generation service or API that turns its users' own templates and data, or their own document markup, into PDFs, or a product marketed as a replacement for Lpdf. A product where documents are part of a larger job, such as invoicing, accounting, or ERP software, doesn't compete, even when its users design their own documents. A PDF service your company runs only for its own apps is fine. To ask for an agreement, write to <a href="mailto:license@lpdf.io" style="color:var(--brand-text); text-decoration:underline; text-underline-offset:2px;">license@lpdf.io</a>.</p>
                     </div>
                     <div class="faq-item">
                         <p class="faq-q">Is there a self-hosted option?</p>
-                        <p class="faq-a">Lpdf runs entirely on your infrastructure — there's no cloud dependency and no data leaves your servers. Professional and Enterprise both include full self-hosted use.</p>
-                    </div>
-                    <div class="faq-item">
-                        <p class="faq-q">How do I know which tier I need?</p>
-                        <p class="faq-a">Only production use needs a paid tier, and your annual gross revenue decides which: Community (free) under $1M, Professional from $1M to $10M, Enterprise above $10M. Individuals, open-source projects and non-profits stay on Community at any size. All tiers include the full engine with no feature differences.</p>
+                        <p class="faq-a">Lpdf runs entirely on your infrastructure — there's no cloud dependency and no data leaves your servers. Every tier includes full self-hosted use.</p>
                     </div>
                 </div>
+                <p style="font-size:.875rem; color:var(--text-muted); line-height:1.6;">The full terms are in the <a href="/license/" style="color:var(--brand-text); text-decoration:underline; text-underline-offset:2px;">Lpdf License</a>.</p>
             </div>
         </section>
     </main>

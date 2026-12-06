@@ -2,10 +2,9 @@
 
 Copyright © 2026 Codesense LLC
 
-Effective date: September 8, 2026
+Effective date: December 5, 2026
 
-This page describes the support that comes with each Lpdf license tier. It forms part of the
-[Lpdf License](/license/) where that license refers to support terms.
+This page describes the support that comes with each tier of the [Lpdf License](/license/).
 
 ---
 
@@ -38,13 +37,13 @@ holidays. All targets below are measured in business hours or business days on t
 
 | Severity | Meaning | Community | Professional | Enterprise |
 |---|---|---|---|---|
-| **S1 — Blocked** | Document generation fails in a production system and no workaround is available | Best effort | 1 business day | 4 business hours |
+| **S1 — Blocked** | Document generation fails in production and no workaround is available | Best effort | 1 business day | 4 business hours |
 | **S2 — Impaired** | Incorrect output or degraded behaviour, with a workaround available | Best effort | 2 business days | 1 business day |
 | **S3 — Question** | Usage, integration, schema or documentation questions | Best effort | 3 business days | 1 business day |
 
 We set the severity on receipt, and will tell you if we assess it differently from you. If you
-disagree, say so and we will discuss it — severity is about impact on your production system, not
-about urgency of feeling.
+disagree, say so and we will discuss it — severity is about impact on what you run in production,
+not about urgency of feeling.
 
 **Community support carries no commitment.** It is provided by us and by other users on a best-effort
 basis, and nothing on this page creates an obligation at that tier. In practice most questions get
@@ -69,8 +68,8 @@ answered; that is a description of how we work, not a promise.
 - Writing your documents or templates for you
 - Modified copies of Lpdf, or builds we did not publish
 - Problems caused by third-party libraries, runtimes or infrastructure
-- Unlicensed use — evaluation without a license key is unsupported, though we will always answer a
-  question about how to obtain one
+- Use without a license key — evaluating without a key is allowed but unsupported, though we will
+  always answer a question about how to get a key
 
 Work that falls outside this scope — template development, integration work, custom features — is
 available separately. Ask at [license@lpdf.io](mailto:license@lpdf.io).
@@ -104,15 +103,15 @@ documents, so a portal outage does not stop your documents rendering.
 responding within the times above, to telling you honestly whether and when we expect to fix
 something, and to giving you a workaround where one exists.
 
-**Response times apply while your license is current.** Support ends when a subscription lapses, in
-line with the [Lpdf License](/license/).
+**Response times apply while your license is current.** Support ends when a subscription lapses
+(section 8.4 of the [Lpdf License](/license/)).
 
 ---
 
 ## Enterprise
 
-Enterprise licensees receive the response times in the table above by default. Where a Master Service
-Agreement is in place, its support terms replace this page for that licensee — including any agreed
+Enterprise licensees receive the response times in the table above by default. Where an Enterprise
+agreement sets support terms, they replace this page for that licensee — including any agreed
 escalation path, named contact, or custom response targets.
 
 To discuss an Enterprise license or custom support terms, contact

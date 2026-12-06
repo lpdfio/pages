@@ -115,6 +115,7 @@ export default defineConfig({
                         { slug: 'install', label: 'Installation' },
                         { slug: 'license-key', label: 'License key' },
                         { slug: 'vscode', label: 'VS Code' },
+                        { slug: 'agent-skill', label: 'Agent skill' },
                     ],
                 },
                 {

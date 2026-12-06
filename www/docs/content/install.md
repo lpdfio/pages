@@ -468,6 +468,37 @@ composer require lpdfio/lpdf:~0.22.0
 
 :::
 
+## Command line
+
+The npm package has a command, `lpdf`, that renders a document to PDF and writes its code. It needs Node.js 20 or later, whatever language your app is in. `npx` runs it with no install, and `npm install -g @lpdfio/lpdf` puts `lpdf` on the `PATH`:
+
+```bash
+npx @lpdfio/lpdf convert --input invoice.xml --data invoice.json --output invoice.pdf
+npx @lpdfio/lpdf codegen --input invoice.xml --target dotnet --output Invoice.cs
+```
+
+`convert` renders an XML file, a Markdown file, or each XML file of a folder:
+
+| Option | What it takes |
+|---|---|
+| `--input` | An XML file, a Markdown file, or a folder |
+| `--output` | The PDF, or a folder for a folder. Without it, the PDF of a file goes to the command's output |
+| `--data` | A JSON file the document's `data-*` attributes read ([Data binding](?p=data/binding)); not with a folder |
+| `--template` | An XML file a Markdown file is rendered in ([Markdown](?p=doc/markdown)) |
+| `--license` | The license key, or set `LPDF_LICENSE` ([License key](?p=license-key)) |
+| `--skip-encryption` | Render a document whose `<output>` asks for encryption without it. The command takes no passwords, which would show to anyone on the machine ([Encryption](?p=encryption)) |
+
+The fonts, images, files, colour profiles and Markdown styles a document names with `src` are read relative to the document, and the images of a Markdown file relative to it. In a folder, a document that fails is skipped with its error, and the others are rendered.
+
+`codegen` writes the code that builds the same document, as under *Create PDF with code*:
+
+| Option | What it takes |
+|---|---|
+| `--input` | An XML file |
+| `--target` | `js`, `python`, `java`, `dotnet` or `php` |
+| `--output` | The file. Without it, the code goes to the command's output |
+| `--indent` | `2` or `4` spaces; 4 by default |
+
 ## JavaScript in a browser
 
 The JavaScript SDK renders in a web page through its browser entry, `@lpdfio/lpdf/browser`. Serve the engine, `lpdf_bg.wasm` from the package's `dist/wasm` folder, as a file of the site, and give its URL to `initLpdf` with the license key:

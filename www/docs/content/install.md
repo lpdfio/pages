@@ -490,6 +490,8 @@ npx @lpdfio/lpdf codegen --input invoice.xml --target dotnet --output Invoice.cs
 
 The fonts, images, files, color profiles and Markdown styles a document names with `src` are read relative to the document, and the images of a Markdown file relative to it. In a folder, a document that fails is skipped with its error, and the others are rendered.
 
+A document whose `<output>` asks for PDF/A, PDF/UA or PDF/X is dated the time it renders, to the second in UTC, as the file must carry its date ([PDF/A, the date](?p=pdfa#the-date)). Any other is left undated, so the same input gives the same bytes.
+
 `codegen` writes the code that builds the same document, as under *Create PDF with code*:
 
 | Option | What it takes |

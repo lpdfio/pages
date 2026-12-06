@@ -140,7 +140,7 @@ file_put_contents('secret.pdf', $pdf);
 A render that cannot have the passwords, such as a preview, asks by name to skip the encryption, and gets the PDF unencrypted. Without it, a document that asks for encryption and gets no owner password is an error, so encryption is never skipped by omission.
 
 - In the SDKs, `skipEncryption: true` in JavaScript and PHP, `skip_encryption=True` in Python, `skipEncryption(true)` in Java, `SkipEncryption = true` in C#, on the same options as the passwords.
-- On the command line, `lpdf convert` and `lpdf benchmark` take `--skip-encryption`. They take no passwords: a password on the command line shows to anyone on the machine.
+- On the [command line](?p=install#command-line), `lpdf convert` takes `--skip-encryption`. It takes no passwords: a password on the command line shows to anyone on the machine.
 - The VS Code preview and the playground on lpdf.io skip it and say so. In VS Code, **Export PDF** asks for the passwords ([VS Code](?p=vscode#encrypted-export)).
 
 ## Errors

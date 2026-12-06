@@ -13,7 +13,7 @@ Run from this folder, in PowerShell or any shell. The first time, install the de
 | Command | What it does |
 |---|---|
 | `npm run dev` | Dev server at http://localhost:4321/docs/. Saving a file in `www/docs/content` updates the page within a second |
-| `npm run build` | Builds the static site into `dist/`, with the search index and a sitemap |
+| `npm run build` | Builds the static site into `dist/`, with the search index, a sitemap and the texts for language models (`llms.txt` and the rest) |
 | `npm run preview` | Serves `dist/` at http://localhost:4321/docs/, as it would be deployed |
 | `npm run sync` | Only converts the content into `src/content/docs/` |
 | `npm run check` | Renders every XML example in the docs with the engine and lists the ones it rejects, then checks that the code made for each renders the same PDF, and that every page's title and description fit search results |

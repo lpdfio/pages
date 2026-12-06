@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import starlightLlmsTxt from 'starlight-llms-txt';
 
 // The examples in the sidebar are the ones scripts/sync-examples.mjs of the lpdf repo wrote, in their order, so adding
 // an example needs no change here.
@@ -43,6 +44,70 @@ export default defineConfig({
                 ThemeSelect: './src/components/theme-toggle.astro',
             },
             customCss: ['./src/styles/lpdf.css'],
+            // The docs as text for language models: /docs/llms.txt lists the texts, llms-full.txt is every page,
+            // llms-small.txt is the pages without the examples and the reference, and each set below is one section.
+            // .github/assemble-site.sh copies llms.txt to the root of lpdf.io, where the convention looks for it.
+            plugins: [
+                starlightLlmsTxt({
+                    projectName: 'Lpdf',
+                    description:
+                        'Lpdf renders PDF documents written in XML, from Node.js, .NET, PHP, Python and Java. One engine '
+                        + 'runs in every SDK, so the same document gives the same PDF in each.',
+                    details: [
+                        '- A document is XML: `<lpdf>`, `<document>`, `<section>`, then a `<layout>` that flows its '
+                        + 'content over the pages, and layers that place content at coordinates. Each XML example in '
+                        + 'the docs is followed by the same document built in code in JavaScript, Python, Java, C# and '
+                        + 'PHP, which `lpdf codegen` writes from the XML.',
+                        '- What Lpdf supports, with the version each feature is in since, is listed in '
+                        + '[FEATURES.md](https://github.com/lpdfio/lpdf/blob/main/FEATURES.md). What it does not list '
+                        + 'is not supported.',
+                        '- For a coding agent, the agent skill teaches the format and a loop of rendering the '
+                        + 'document and looking at the PDF: [Agent skill](https://lpdf.io/docs/agent-skill/).',
+                    ].join('\n'),
+                    customSets: [
+                        {
+                            label: 'Getting started',
+                            paths: ['install', 'license-key', 'vscode', 'agent-skill'],
+                            description: 'installing an SDK, rendering a first PDF, the license key, the VS Code extension and the agent skill',
+                        },
+                        {
+                            label: 'Examples',
+                            paths: ['examples/**'],
+                            description: 'whole documents: a letter, a résumé, an invoice, a report, a contract, a brochure and a book',
+                        },
+                        {
+                            label: 'Document',
+                            paths: ['doc/**'],
+                            description: 'sections, the table of contents, Markdown, and every element of the layout and of a layer',
+                        },
+                        {
+                            label: 'Data',
+                            paths: ['data/**'],
+                            description: 'filling a document from JSON data',
+                        },
+                        {
+                            label: 'Standards and print',
+                            paths: [
+                                'standards', 'combinations', 'color-and-print', 'encryption', 'pdfa', 'factur-x-zugferd',
+                                'invoice-map', 'pdfua', 'pdfx', 'fast-web-view', 'print-and-screen', 'attachments',
+                                'stamp', 'merge', 'split',
+                            ],
+                            description: 'PDF/A, PDF/UA, PDF/X, Factur-X and ZUGFeRD, encryption, attachments, and stamping, merging and splitting PDFs',
+                        },
+                        {
+                            label: 'Reference',
+                            paths: ['xml/**'],
+                            description: 'the XML schema and every element with its attributes',
+                        },
+                    ],
+                    promote: ['index*', 'install', 'agent-skill'],
+                    exclude: ['examples/**', 'xml/**'],
+                    // Starlight's link beside each heading would be a "Section titled" line under it.
+                    customSelectors: { all: ['.sl-anchor-link'] },
+                    // Lines kept, so a heading of the small text stays on a line of its own.
+                    minify: { whitespace: false },
+                }),
+            ],
             sidebar: [
                 {
                     label: 'Getting Started',
@@ -50,6 +115,7 @@ export default defineConfig({
                         { slug: 'install', label: 'Installation' },
                         { slug: 'license-key', label: 'License key' },
                         { slug: 'vscode', label: 'VS Code' },
+                        { slug: 'agent-skill', label: 'Agent skill' },
                     ],
                 },
                 {

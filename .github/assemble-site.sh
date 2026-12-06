@@ -32,6 +32,14 @@ cp -a "$docs/." "$out/docs/"
 mkdir -p "$out/guides"
 cp -a "$guides/." "$out/guides/"
 
+# The docs as text for language models (starlight-llms-txt in docs-site/astro.config.mjs). llms.txt lists the texts,
+# with absolute links to them under /docs, and the convention looks for it at the root of the site.
+if [ ! -f "$out/docs/llms.txt" ]; then
+    echo "::error::$out/docs/llms.txt is missing — the docs build did not write it"
+    exit 1
+fi
+cp "$out/docs/llms.txt" "$out/llms.txt"
+
 # The pre stage is served from a branch, and Pages runs Jekyll over a branch: it drops every folder
 # whose name starts with an underscore, which is where Starlight puts its CSS and JS (_astro).
 touch "$out/.nojekyll"

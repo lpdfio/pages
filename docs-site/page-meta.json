@@ -3,6 +3,10 @@
         "title": "Lpdf for VS Code: PDF viewer, Markdown to PDF and PDF diff",
         "description": "Lpdf for VS Code views PDFs, previews and exports Markdown as PDF, compares a PDF with git, and edits Lpdf XML with completion and a live preview."
     },
+    "agent-skill": {
+        "title": "Lpdf agent skill for Claude Code, Codex, Cursor and Copilot",
+        "description": "The Lpdf agent skill teaches Claude Code, Codex, Cursor and Copilot to write Lpdf documents, render them, check the PDF and render them from your app."
+    },
     "install": {
         "title": "Install Lpdf for JavaScript, Python, Java, C# and PHP",
         "description": "Install the Lpdf engine from npm, NuGet, Packagist, PyPI or Maven Central, then create a PDF from XML or code in JavaScript, Python, Java, C# or PHP."

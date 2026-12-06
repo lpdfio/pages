@@ -2,6 +2,10 @@
 
 The Lpdf agent skill teaches an AI coding agent, such as Claude Code, Codex, Cursor or GitHub Copilot, to write Lpdf documents. The agent writes the XML, renders it, looks at the PDF and fixes what it finds, then renders the document from your app.
 
+<video controls muted playsinline preload="none" width="800" height="500" poster="/docs/media/agent-skill-session.jpg" src="/docs/media/agent-skill-session.webm"></video>
+
+A Claude Code session on Sonnet with the skill, replayed from its transcript with the waits cut. The agent recreates an invoice from a PDF made with another tool, looks at its render beside the original and fixes what differs, then adds a route that renders the invoice from the app's data. The session took under two minutes.
+
 ## What it does
 
 Ask the agent for a document in your own words:

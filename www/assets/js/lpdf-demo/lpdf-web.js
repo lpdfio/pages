@@ -373,6 +373,63 @@ export class LpdfEngine {
         wasm.lpdfengine_set_now(this.__wbg_ptr, unix);
     }
     /**
+     * Split an existing PDF into pieces, each a PDF made for printing as `merge` makes it, and return them as an array
+     * of `Uint8Array`s, one a piece, in the order given. The file is read and checked once.
+     *
+     * `pdf` is the file's bytes and `name` its name, which every error names. `pieces` is a JSON list of page scopes,
+     * one a piece (`"3"`, `"2-4"`, `"last"`, `"odd"`), each piece holding the pages its scope names in the file's
+     * order. `options` is a JSON object of `allow-signed` and `allow-restricted`, each off by default, or empty.
+     * Without a valid license key, each page of each piece gets the attribution line of a render in its top-right
+     * corner.
+     * @param {Uint8Array} pdf
+     * @param {string} name
+     * @param {string} pieces
+     * @param {string} options
+     * @returns {any[]}
+     */
+    split(pdf, name, pieces, options) {
+        const ptr0 = passArray8ToWasm0(pdf, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ptr1 = passStringToWasm0(name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len1 = WASM_VECTOR_LEN;
+        const ptr2 = passStringToWasm0(pieces, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len2 = WASM_VECTOR_LEN;
+        const ptr3 = passStringToWasm0(options, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len3 = WASM_VECTOR_LEN;
+        const ret = wasm.lpdfengine_split(this.__wbg_ptr, ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3);
+        if (ret[3]) {
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        var v5 = getArrayJsValueFromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v5;
+    }
+    /**
+     * Split an existing PDF into pieces of `pages` pages each, the last one shorter when they don't divide, as `split`
+     * does: `split_every(pdf, name, 1, options)` is a file for each page. `pages` is a JS number, which the split
+     * refuses, naming the file, when it is not whole and 1 or more: an integer type would read -1 as 4294967295.
+     * @param {Uint8Array} pdf
+     * @param {string} name
+     * @param {number} pages
+     * @param {string} options
+     * @returns {any[]}
+     */
+    split_every(pdf, name, pages, options) {
+        const ptr0 = passArray8ToWasm0(pdf, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ptr1 = passStringToWasm0(name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len1 = WASM_VECTOR_LEN;
+        const ptr2 = passStringToWasm0(options, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len2 = WASM_VECTOR_LEN;
+        const ret = wasm.lpdfengine_split_every(this.__wbg_ptr, ptr0, len0, ptr1, len1, pages, ptr2, len2);
+        if (ret[3]) {
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        var v4 = getArrayJsValueFromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v4;
+    }
+    /**
      * Draw PNG stamps over the pages of an existing PDF, and return the file with them added as an incremental
      * update: the input, byte for byte, then the images and the pages they change. The original bytes stay as they
      * were, so an owner password and its permissions stay. The bytes a digital signature signed stay too, but
@@ -739,6 +796,13 @@ function __wbg_get_imports() {
             const ret = getStringFromWasm0(arg0, arg1);
             return ret;
         },
+        __wbindgen_cast_0000000000000002: function(arg0, arg1) {
+            var v0 = getArrayU8FromWasm0(arg0, arg1).slice();
+            wasm.__wbindgen_free(arg0, arg1 * 1, 1);
+            // Cast intrinsic for `Vector(U8) -> Externref`.
+            const ret = v0;
+            return ret;
+        },
         __wbindgen_init_externref_table: function() {
             const table = wasm.__wbindgen_externrefs;
             const offset = table.grow(4);
@@ -765,9 +829,28 @@ function addToExternrefTable0(obj) {
     return idx;
 }
 
+function getArrayJsValueFromWasm0(ptr, len) {
+    ptr = ptr >>> 0;
+    const mem = getDataViewMemory0();
+    const result = [];
+    for (let i = ptr; i < ptr + 4 * len; i += 4) {
+        result.push(wasm.__wbindgen_externrefs.get(mem.getUint32(i, true)));
+    }
+    wasm.__externref_drop_slice(ptr, len);
+    return result;
+}
+
 function getArrayU8FromWasm0(ptr, len) {
     ptr = ptr >>> 0;
     return getUint8ArrayMemory0().subarray(ptr / 1, ptr / 1 + len);
+}
+
+let cachedDataViewMemory0 = null;
+function getDataViewMemory0() {
+    if (cachedDataViewMemory0 === null || cachedDataViewMemory0.buffer.detached === true || (cachedDataViewMemory0.buffer.detached === undefined && cachedDataViewMemory0.buffer !== wasm.memory.buffer)) {
+        cachedDataViewMemory0 = new DataView(wasm.memory.buffer);
+    }
+    return cachedDataViewMemory0;
 }
 
 function getStringFromWasm0(ptr, len) {
@@ -879,6 +962,7 @@ let wasmModule, wasm;
 function __wbg_finalize_init(instance, module) {
     wasm = instance.exports;
     wasmModule = module;
+    cachedDataViewMemory0 = null;
     cachedUint8ArrayMemory0 = null;
     wasm.__wbindgen_start();
     return wasm;

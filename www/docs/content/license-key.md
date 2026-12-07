@@ -11,7 +11,8 @@ Set the key on the engine after you create it, with `setLicenseKey` (`set_licens
 ```javascript
 import { L } from '@lpdfio/lpdf'
 
-const engine = L.engine().setLicenseKey(process.env.LPDF_LICENSE_KEY)
+const engine = L.engine()
+if (process.env.LPDF_LICENSE_KEY) engine.setLicenseKey(process.env.LPDF_LICENSE_KEY)
 ```
 :::
 

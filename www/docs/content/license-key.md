@@ -1,6 +1,6 @@
 # License key
 
-A license key removes the Lpdf attribution line from the PDFs the engine makes. The engine works without one: the PDFs it makes are the same, with the line added. A Community key is free.
+A license key removes the Lpdf attribution line from the PDFs the engine makes. The engine works without one: the PDFs it makes are the same, with the line added. The [license](https://lpdf.io/license/) allows that for development, testing and evaluation, and for personal projects. An organization's production use needs a key at every tier: the free Community key, or the key of a paid license.
 
 ## Set the key
 

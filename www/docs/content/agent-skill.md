@@ -34,8 +34,6 @@ Or copy the [lpdf folder](https://github.com/lpdfio/lpdf-skills/tree/main/skills
 
 Each installs into your project, so the skill goes with its repository. `gh skill install --scope user` and `npx skills add -g` install it for all your projects.
 
-**In VS Code**, the [Lpdf extension](?p=vscode) brings the skill to GitHub Copilot in VS Code 1.109 or later, with nothing to install.
-
 ## The loop
 
 What the skill has the agent do each time:

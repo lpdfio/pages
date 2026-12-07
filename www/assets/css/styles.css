@@ -550,7 +550,7 @@ footer { background: var(--bg-chrome); border-top: 1px solid var(--border); }
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1.75rem;
+    gap: 1.75rem 3.5rem;
     flex-wrap: wrap;
 }
 

@@ -11,7 +11,8 @@ Set the key on the engine after you create it, with `setLicenseKey` (`set_licens
 ```javascript
 import { L } from '@lpdfio/lpdf'
 
-const engine = L.engine().setLicenseKey(process.env.LPDF_LICENSE_KEY)
+const engine = L.engine()
+if (process.env.LPDF_LICENSE_KEY) engine.setLicenseKey(process.env.LPDF_LICENSE_KEY)
 ```
 :::
 
@@ -57,7 +58,7 @@ $engine = L::engine()->setLicenseKey(getenv('LPDF_LICENSE_KEY'));
 
 The key applies to every call on that engine: `render`, `stamp`, `merge`, `split` and `splitEvery`.
 
-In JavaScript, Python, Java and C# an unset variable is an error, not an empty key. To render without a key, leave the call out, or pass an empty string.
+The JavaScript example sets the key only when the variable is set. In Python, Java and C# an unset variable is an error, not an empty key. To render without a key, leave the call out, or pass an empty string.
 
 ## In the browser
 

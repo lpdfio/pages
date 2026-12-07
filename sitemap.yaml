@@ -54,3 +54,9 @@ pages:
     title: "Lpdf — License of 2026-12-05"
     description: "The Lpdf License as of 2026-12-05: free for personal use, companies under USD 1M, and schools and non-profits under USD 10M, paid tiers set by revenue."
     index: false
+
+  - path: /license/2026-12-06
+    canonical: https://lpdf.io/license/2026-12-06/
+    title: "Lpdf — License of 2026-12-06"
+    description: "The Lpdf License as of 2026-12-06: free for personal use, companies under USD 1M, and schools and non-profits under USD 10M, paid tiers set by revenue."
+    index: false

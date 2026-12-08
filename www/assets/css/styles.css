@@ -102,9 +102,12 @@
     --brand: oklch(65% 0.16 55);
     /* --brand-text exists because --brand is chosen against the 3:1 bar a mark is held
        to, while a label or a link is text at 4.5:1. In dark, --brand clears that on the
-       page and the sunken band (4.80 on --bg, 5.12 on --bg-alt), so --brand-text is --brand.
-       In light it only reaches 3.41 on --bg-elev, so the light theme carries the same hue
-       down in lightness until it passes: 4.80 on --bg, 4.51 on --bg-alt and 5.11 on --bg-elev.
+       page and the sunken band (4.80 on --bg, 5.12 on --bg-alt) but not on the cards, which
+       sit on --bg-elev (4.46), so --brand-text is a step lighter: #d87006, the portal's own
+       measured value for lpdf's text in dark (4.86 on --bg, 5.18 on --bg-alt, 4.51 on
+       --bg-elev, 5.44 on --bg-chrome), so a plan reads the same on the checkout. In light
+       it only reaches 3.41 on --bg-elev, so the light theme carries the same hue down in
+       lightness until it passes: 4.80 on --bg, 4.51 on --bg-alt and 5.11 on --bg-elev.
        It stops short of 4.5 on --bg-sunken (4.12), so text on a sunken surface gets a pair
        of its own. It was lightness 0.565, which measured 4.49 on --bg: the page, which is
        where a link in the legal pages sits.
@@ -142,7 +145,7 @@
     --text: #eceff3;
     --text-muted: #989da4;
     --text-subtle: #898d93;
-    --brand-text: var(--brand);
+    --brand-text: #d87006;
 }
 
 /* ── Base ── */

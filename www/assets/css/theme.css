@@ -34,8 +34,9 @@
 }
 
 /* ── tier-card — neutral border, no colored background ──
-   On the header's colour, as are the two cards above the tiers on the pricing page: white in
-   light, near black in dark. */
+   On --bg-elev, as are the two cards above the tiers on the pricing page: white in light, and in
+   dark a step above the page, as the portal's tier card is, so a plan looks the same on both
+   sides of the checkout. The header's near black put it below the page in dark. */
 .tier-card {
     display: flex;
     flex-direction: column;
@@ -44,7 +45,7 @@
     border-radius: 14px;
     box-sizing: border-box;
     border: 1px solid var(--border);
-    background: var(--bg-chrome);
+    background: var(--bg-elev);
     flex: 1;
 }
 

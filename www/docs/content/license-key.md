@@ -136,7 +136,7 @@ In the browser, `checkLicenseKey` is a method of what `initLpdf` returns. `statu
 | `no_key` | No key is set, or it is an empty string |
 | `expired` | A Community key's date has passed |
 | `released_after_term` | A Professional or Enterprise key's term ended before this version of Lpdf was released. The key still works with the versions released by then |
-| `version_mismatch` | The key was issued for another major version of Lpdf |
+| `version_mismatch` | A Community key was issued for another major version of Lpdf |
 | `wrong_product` | The key was issued for another Codesense product |
 | `unknown_key` | The key was signed by a signing key this engine doesn't trust, such as one newer than the engine |
 | `bad_signature` | The key's signature doesn't match its contents |

@@ -82,7 +82,7 @@ A key the engine doesn't accept draws the line too, such as an expired Community
 
 A Community key works for a year and 7 days, with the major version of Lpdf that was current when it was made. Generate a new one from the portal before it runs out.
 
-A Professional or Enterprise key carries the end of the term it was issued in, and works for good with every version of Lpdf released by then, a new major version included. The engine compares that date with the day its own version was released, not with the clock, so a running deployment never stops. To upgrade to a version released after the term, put in a key from the renewal.
+A Professional or Enterprise key carries the end of the term it was issued in, and works for good with every version of Lpdf released by then, a new major version included. The engine compares that date with the day its own version was released, not with the clock, so a running deployment never stops. To upgrade to a version released after the term, put in a key from the renewal. A license that isn't renewed can still generate keys from the portal, carrying the end of its last paid term.
 
 ## Check a key
 

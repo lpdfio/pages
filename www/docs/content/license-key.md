@@ -76,7 +76,13 @@ const lpdf = await initLpdf(wasmUrl, licenseKey)
 
 Without a working key every page carries a small attribution line in its top-right corner: the Lpdf mark and the name. A render draws it on every page. A stamp draws it on the pages it stamps, a merge on every merged page, and a split on every page of every piece, as [Stamping existing PDFs](?p=stamp#without-a-license-key), [Merging PDFs for print](?p=merge#without-a-license-key) and [Splitting PDFs for print](?p=split#without-a-license-key) describe.
 
-A key the engine doesn't accept draws the line too, such as an expired key, a key issued for another major version of Lpdf, or a key issued for another Codesense product. The render doesn't fail. [Check a key](#check-a-key) says which of these it is.
+A key the engine doesn't accept draws the line too, such as an expired Community key, a paid key on a version of Lpdf released after its term, or a key issued for another Codesense product. The render doesn't fail. [Check a key](#check-a-key) says which of these it is.
+
+## How long a key works
+
+A Community key works for a year and 7 days, with the major version of Lpdf that was current when it was made. Generate a new one from the portal before it runs out.
+
+A Professional or Enterprise key carries the end of the term it was issued in, and works for good with every version of Lpdf released by then, a new major version included. The engine compares that date with the day its own version was released, not with the clock, so a running deployment never stops. To upgrade to a version released after the term, put in a key from the renewal.
 
 ## Check a key
 
@@ -128,20 +134,22 @@ In the browser, `checkLicenseKey` is a method of what `initLpdf` returns. `statu
 |--------|---------|
 | `licensed` | The engine accepts the key and draws no attribution line |
 | `no_key` | No key is set, or it is an empty string |
-| `expired` | The key's date has passed |
+| `expired` | A Community key's date has passed |
+| `released_after_term` | A Professional or Enterprise key's term ended before this version of Lpdf was released. The key still works with the versions released by then |
 | `version_mismatch` | The key was issued for another major version of Lpdf |
 | `wrong_product` | The key was issued for another Codesense product |
 | `unknown_key` | The key was signed by a signing key this engine doesn't trust, such as one newer than the engine |
 | `bad_signature` | The key's signature doesn't match its contents |
 | `malformed` | The engine can't read the key |
 
-The rest of the result is there once the key's signature has verified, so an expired key still names its license, and a key the engine can't read says nothing more:
+The rest of the result is there once the key's signature has verified, so an expired key, or a paid key on a later version, still names its license, and a key the engine can't read says nothing more:
 
 | Field | Value |
 |-------|-------|
 | `product` | The Codesense product the key was issued for |
 | `tier` | `community`, `professional` or `enterprise` |
-| `expires` | When the key stops validating, as an ISO 8601 date in UTC. A key with no date has none |
+| `expires` | When a Community key stops validating, as an ISO 8601 date in UTC. A Professional or Enterprise key has none |
+| `covers` | The end of a Professional or Enterprise key's term, as an ISO 8601 date in UTC: the key works with every version of Lpdf released by then. A Community key has none |
 | `license` | The license number, such as `L-7K3M9Q` |
 | `key` | Which key of the license it is: 1, 2, 3, in the order they were issued |
 

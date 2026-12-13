@@ -156,11 +156,12 @@ lapsed.
 
 When a paid license ends, you keep, for good, a license to use every version
 of the software released no later than the day it ended, for the same legal
-entities and the same permitted purposes, whatever your company's revenue is
-later. A version released after that day, a patch to an earlier version
-included, needs a paid license in effect. The license keys issued under the
-paid license count as issued under the license you keep. Like your other
-licenses, it ends under section 20.
+entities and for any use the paid license made a permitted purpose, new
+products included, whatever your company's revenue is later. A version
+released after that day, a patch to an earlier version included, needs a
+paid license in effect. The license keys issued under the paid license count
+as issued under the license you keep. Like your other licenses, it ends
+under section 20.
 
 For example, you buy a Professional license while version 1.13 is current,
 and version 1.19 is released during its term. If you do not renew it, you
@@ -171,8 +172,9 @@ the term, needs a paid license in effect.
 If a payment is refunded in full or reversed, the license is treated as
 though that payment had never been made: the term it paid for gives you no
 license to the versions released during that term, and what earlier paid
-terms gave you stays. If a reversed payment is later restored, the license
-is treated as though it had never been reversed.
+terms gave you stays, for which a key issued in the refunded term counts as
+well. If a reversed payment is later restored, the license is treated as
+though it had never been reversed.
 
 ### 8.5 Orders and the Portal
 
@@ -314,8 +316,8 @@ any use.
 ### 13.3 How Long a License Key Works
 
 - **Community:** keys are issued for a term of one year and work until 7
-  days after it ends, with the major version of the software that was
-  current when they were generated. You may generate new keys free of charge
+  days after it ends, with the major version of the software they were
+  issued for. You may generate new keys free of charge
   for as long as section 7 covers your use in production, or would cover it
   if you had any, the grace periods of section 8.3 included; section 7.5
   alone does not make you eligible.

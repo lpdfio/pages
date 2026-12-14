@@ -365,8 +365,9 @@ export class LpdfEngine {
     }
     /**
      * Set the current Unix timestamp (seconds) for license expiry checking.
-     * Must be called before `render_pdf` when using a time-limited token.
-     * If not set (default `0`), expiry is not checked.
+     * Must be called before `render_pdf` when using a Community key, which the clock
+     * ends. If not set (default `0`), expiry is not checked. A paid key's term is
+     * compared with the day this build was released, which needs no clock.
      * @param {bigint} unix
      */
     set_now(unix) {
@@ -469,15 +470,16 @@ if (Symbol.dispose) LpdfEngine.prototype[Symbol.dispose] = LpdfEngine.prototype.
  *
  * ```json
  * { "status": "licensed", "product": "lpdf", "tier": "professional",
- *   "expires": "2027-09-19T00:00:00Z", "license": "L-7K3M9Q", "key": 3 }
+ *   "covers": "2027-09-19T00:00:00Z", "license": "L-7K3M9Q", "key": 3 }
  * ```
  *
- * `status` is one of `licensed`, `no_key`, `expired`, `version_mismatch`, `wrong_product`,
- * `unknown_key`, `bad_signature` or `malformed`. The remaining fields appear only once the
- * signature verified — see [`license::report_json`].
+ * `status` is one of `licensed`, `no_key`, `expired`, `released_after_term`, `version_mismatch`,
+ * `wrong_product`, `unknown_key`, `bad_signature` or `malformed`. The remaining fields appear only
+ * once the signature verified — see [`license::report_json`].
  *
  * A free function, not a method: asking what a key is should not require building an engine.
- * `now_unix` is the caller's clock in seconds, since wasm has none; `0` skips the expiry check.
+ * `now_unix` is the caller's clock in seconds, since wasm has none; `0` skips the expiry check of
+ * a Community key. A paid key's term is compared with the day this build was released.
  *
  * The answer is this build's. An engine older than the key, or one built for another
  * environment, answers `unknown_key` — which is the useful part, not a caveat.

@@ -485,7 +485,7 @@ npx @lpdfio/lpdf codegen --input invoice.xml --target dotnet --output Invoice.cs
 | `--output` | The PDF, or a folder for a folder. Without it, the PDF of a file goes to the command's output |
 | `--data` | A JSON file the document's `data-*` attributes read ([Data binding](?p=data/binding)); not with a folder |
 | `--template` | An XML file a Markdown file is rendered in ([Markdown](?p=doc/markdown)) |
-| `--license` | The license key, or set `LPDF_LICENSE` ([License key](?p=license-key)) |
+| `--license` | The license key, or set `LPDF_LICENSE_KEY` ([License key](?p=license-key)) |
 | `--skip-encryption` | Render a document whose `<output>` asks for encryption without it. The command takes no passwords, which would show to anyone on the machine ([Encryption](?p=encryption)) |
 
 The fonts, images, files, color profiles and Markdown styles a document names with `src` are read relative to the document, and the images of a Markdown file relative to it. In a folder, a document that fails is skipped with its error, and the others are rendered.

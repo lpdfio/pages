@@ -4,7 +4,7 @@ A license key removes the Lpdf attribution line from the PDFs the engine makes. 
 
 ## Set the key
 
-Set the key on the engine after you create it, with `setLicenseKey` (`set_license_key` in Python, `SetLicenseKey` in C#). It is not an argument of the constructor, and the SDKs read no environment variable, so read your own and pass it in. The examples read `LPDF_LICENSE_KEY`; the name is yours to choose.
+Set the key on the engine after you create it, with `setLicenseKey` (`set_license_key` in Python, `SetLicenseKey` in C#). It is not an argument of the constructor, and the SDKs read no environment variable, so read your own and pass it in. The examples read `LPDF_LICENSE_KEY`, the variable the [lpdf command](?p=install#command-line) reads the key from; in your own code the name is yours to choose.
 
 ::: sdk js
 

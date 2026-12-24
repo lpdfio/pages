@@ -1,0 +1,10 @@
+---
+// Starlight's head, plus the script that puts the search button's shortcut into its name.
+import Default from '@astrojs/starlight/components/Head.astro';
+---
+
+<Default {...Astro.props} />
+
+<script>
+    import '../scripts/search-hint';
+</script>

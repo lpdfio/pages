@@ -8,7 +8,7 @@
 //     paragraph; see README.md
 //   - "?p=doc/layout/row" links become "/docs/doc/layout/row/"
 //   - "::: sdk js ... :::" sections become Starlight <Tabs>, which makes the page .mdx;
-//     headings inside them move two levels down to stay out of the page contents
+//     headings inside them move one level down, and the page's contents list level 2 only
 //   - each XML block becomes tabs with the same snippet in the languages in CODE_TABS, generated
 //     by the engine
 //   - standalone "---" lines outside code are dropped, as the current renderer hides <hr>
@@ -121,8 +121,8 @@ function firstParagraph(body)
 }
 
 /**
- * Moves "##" and "###" headings two levels down. The table of contents lists levels 2 and 3,
- * so headings inside tabs would otherwise appear once per tab (Requirements four times).
+ * Moves "##" and "###" headings one level down, under the "##" the page puts above the tabs, so the
+ * headings stay in order from that one.
  */
 function demoteHeadings(md)
 {
@@ -130,19 +130,29 @@ function demoteHeadings(md)
     return md.split('\n').map(line =>
     {
         if (/^```/.test(line)) inFence = !inFence;
-        return !inFence && /^#{2,3} /.test(line) ? `##${line}` : line;
+        return !inFence && /^#{2,3} /.test(line) ? `#${line}` : line;
     }).join('\n');
 }
 
+/**
+ * Turns each run of "::: sdk" sections into Starlight tabs.
+ *
+ * @returns the body, and whether a tab holds a heading.
+ */
 function sdkToTabs(body)
 {
-    return body.replace(/(?:^::: sdk \w+\n[\s\S]*?^:::[ \t]*$\n*)+/gm, run =>
+    let headings = false;
+    const converted = body.replace(/(?:^::: sdk \w+\n[\s\S]*?^:::[ \t]*$\n*)+/gm, run =>
     {
-        const items = [...run.matchAll(/^::: sdk (\w+)\n([\s\S]*?)^:::[ \t]*$/gm)]
-            .map(([, sdk, inner]) =>
-                `<TabItem label="${SDK_LABELS[sdk] ?? sdk}">\n\n${demoteHeadings(inner.trim())}\n\n</TabItem>`);
+        const items = [...run.matchAll(/^::: sdk (\w+)\n([\s\S]*?)^:::[ \t]*$/gm)].map(([, sdk, inner]) =>
+        {
+            const demoted = demoteHeadings(inner.trim());
+            headings ||= demoted !== inner.trim();
+            return `<TabItem label="${SDK_LABELS[sdk] ?? sdk}">\n\n${demoted}\n\n</TabItem>`;
+        });
         return `<Tabs syncKey="${SYNC_KEY}">\n\n${items.join('\n\n')}\n\n</Tabs>\n\n`;
     });
+    return { body: converted, headings };
 }
 
 /** The number of top-level elements in an XML snippet. */
@@ -274,7 +284,8 @@ function transform(rel, text, codegen, xmlOnly, meta)
 
     const { title: searchTitle, description } = searchMeta(rel, title, body, meta);
 
-    body = sdkToTabs(xmlToCodeTabs(body, rel, codegen, xmlOnly));
+    const tabs = sdkToTabs(xmlToCodeTabs(body, rel, codegen, xmlOnly));
+    body = tabs.body;
 
     let ext = '.md';
     if (body.includes('<Tabs '))
@@ -297,6 +308,8 @@ function transform(rel, text, codegen, xmlOnly, meta)
             '      property: og:title',
             `      content: ${JSON.stringify(searchTitle)}`);
     }
+    // "On this page" lists levels 2 and 3, so the headings inside tabs, at level 3, would be listed once per tab.
+    if (tabs.headings) fm.push('tableOfContents:', '  maxHeadingLevel: 2');
     fm.push('---', '', '');
     return {
         out: rel.replace(/\.mdx?$/, ext),

@@ -175,3 +175,14 @@
     .tier-card__cta { -webkit-tap-highlight-color: transparent; transition: transform .08s; }
     .tier-card__cta:active { background: var(--brand); border-color: var(--brand); color: var(--brand-on); }
 }
+
+/* A tier whose button is not live yet. Beaten to the outline and the hover fill above by being
+   inert: a disabled button that fills on hover reads as a live one. Grey, not faded: --text-subtle
+   clears 4.5:1 on --bg-elev in both themes. Mirrors the portal's pages-base.css. */
+.tier-card__cta--disabled {
+    color: var(--text-subtle);
+    border-color: var(--border);
+    background: transparent;
+    cursor: default;
+    pointer-events: none;
+}

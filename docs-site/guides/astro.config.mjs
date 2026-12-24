@@ -31,6 +31,7 @@ export default defineConfig({
                 { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
             ],
             components: {
+                Head: '../src/components/head.astro',
                 Header: '../src/components/header.astro',
                 PageFrame: '../src/components/page-frame.astro',
                 SiteTitle: './src/components/site-title.astro',

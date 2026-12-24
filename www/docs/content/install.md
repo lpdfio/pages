@@ -4,6 +4,8 @@ Lpdf generates PDF from XML, or from code that builds the same document. One eng
 
 The examples in these docs are XML, and they work in every language: pass the XML to `render`, as under *Create PDF* below. Most examples also show the same document built in code, in a tab for each language, as under *Create PDF with code*. The builders are the same in every language: the same elements, the same attributes under the schema's names, and the same constants, written in each language's own case (`fontSize` in JavaScript, Java and PHP, `font_size` in Python, `FontSize` in C#).
 
+## Install an SDK
+
 ::: sdk js
 
 ## Requirements

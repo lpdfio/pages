@@ -200,6 +200,13 @@ mobile-starlight-toc nav {
     font-size: var(--sl-text-2xs);
 }
 
+/* ── Headings in SDK tabs ──
+   A tab's headings are h3, under the "##" above the tabs (scripts/sync-content.mjs), drawn at the
+   h4 size so that they stay smaller than the sections of the page. */
+starlight-tabs {
+    --sl-text-h3: var(--sl-text-h4);
+}
+
 /* ── Accent ──
    Starlight uses the accent for search highlights, the active tab's underline and fills with
    text on them, which need 4.5:1, so each theme gets a tone stepped along the brand hue.

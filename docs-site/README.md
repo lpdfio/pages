@@ -158,7 +158,8 @@ ignored by git:
   120 to 160 characters; `npm run check` says which.
 - `?p=doc/layout/row` links become `/docs/doc/layout/row/`.
 - `::: sdk js ... :::` sections become Starlight tabs. Those pages become `.mdx`. Headings inside tabs move
-  two levels down, so they stay out of "On this page".
+  one level down, under the `##` the page puts above the tabs, and a page with them lists only its `##` headings in
+  "On this page", where they would otherwise show once per tab.
 - Each XML block becomes tabs: XML, then the same document built in code in Node.js, Python, PHP, .NET and Java
   (`CODE_TABS` in the script). The code is generated at build time by the engine's own generator, the WASM build in
   `../www/assets/js/lpdf-demo` that the demo on the site runs in the browser. Two checks stand behind the code. Each

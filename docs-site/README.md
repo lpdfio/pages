@@ -211,6 +211,9 @@ from the example with the engine in `../www/assets/js/lpdf-demo`, on every `npm 
   under it. The two rows' heights are `--lpdf-header-height` and `--lpdf-notice-height` in `src/styles/lpdf.css`,
   and `--sl-nav-height`, which Starlight derives the page offsets from, is their sum. Remove the component, its
   entry in `astro.config.mjs` and those variables at v1.0.
+- `src/components/head.astro` and `src/scripts/search-hint.ts`: Starlight's head, with a script that puts the
+  shortcut the search button shows (`⌘ K`) into its accessible name, which is only "Search" otherwise. The guides
+  use it too.
 - `src/components/site-title.astro`: replaces Starlight's site title with the lpdf.io header lockup: the
   mark at 24px, "Lpdf" in Radley (`src/fonts`), a "Docs" label and the code language picker.
 - `src/components/code-lang-select.astro`: the picker. It switches Starlight's synced tabs. A link can open
